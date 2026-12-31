@@ -5,7 +5,23 @@ import projects from '../src/data/projects.json' with { type: 'json' };
 import faq from '../src/data/faq.json' with { type: 'json' };
 import skills from '../src/data/skills.json' with { type: 'json' };
 
-const MODELS = (process.env.CHAT_MODELS || 'anthropic/claude-haiku-5.5,anthropic/claude-haiku-4.5').split(',');
+const MODELS = (process.env.CHAT_MODELS || 'anthropic/claude-haiku-5.5').split(',').map((m) => m.trim());
+const GATEWAY = 'https://ai-gateway.vercel.sh/v1';
+
+// On Vercel's free tier only some models are allowed. Ask the gateway which ones, and keep the cheapest few.
+let allowed = { at: 0, ids: [] };
+const freeTierModels = async (token) => {
+  if (Date.now() - allowed.at < 3600000) return allowed.ids;
+  const r = await fetch(`${GATEWAY}/models?include_availability`, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(6000) });
+  const { data = [] } = await r.json();
+  const owners = ['google', 'openai', 'anthropic', 'mistral', 'meta', 'deepseek', 'alibaba'];
+  const ids = data
+    .filter((m) => m.type === 'language' && m.model_eligibility?.status === 'eligible' && owners.includes(m.owned_by) && m.context_window >= 16000 && Number(m.pricing?.input) > 0 && !/batch|guard|safeguard|coder|codex|embed|image|audio/i.test(m.id))
+    .sort((a, b) => Number(a.pricing.input) + Number(a.pricing.output) - Number(b.pricing.input) - Number(b.pricing.output))
+    .slice(0, 12).sort((a, b) => (b.released || 0) - (a.released || 0)).slice(0, 2).map((m) => m.id);
+  allowed = { at: Date.now(), ids };
+  return ids;
+};
 const ORIGINS = /^https:\/\/((www\.)?jowieflores\.tech|flowres-automation[a-z0-9-]*\.vercel\.app)$/;
 
 const SYSTEM = `You are Kahon (Filipino for "box"), the AI assistant on the website of ${profile.name}, a freelancer. Visitors are possible clients. Help them understand what Jowie does, whether he fits their project, and how to reach him.
@@ -56,19 +72,22 @@ export default async function handler(req, res) {
   const token = process.env.AI_GATEWAY_API_KEY || req.headers['x-vercel-oidc-token'] || process.env.VERCEL_OIDC_TOKEN;
   if (!token) return res.status(503).json({ error: 'Assistant is not connected' });
 
-  for (const model of MODELS) {
-    try {
-      const r = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: model.trim(), max_tokens: 320, messages: [{ role: 'system', content: SYSTEM }, ...messages] }),
-        signal: AbortSignal.timeout(12000),
-      });
-      const data = await r.json().catch(() => null);
-      const reply = data?.choices?.[0]?.message?.content?.trim();
-      if (r.ok && reply) return res.status(200).json({ reply });
-      console.error('chat', model, r.status, JSON.stringify(data?.error ?? '').slice(0, 300));
-    } catch (e) { console.error('chat', model, e.name); }
-  }
+  const ask = async (model) => {
+    const r = await fetch(`${GATEWAY}/chat/completions`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model, max_tokens: 600, messages: [{ role: 'system', content: SYSTEM }, ...messages] }),
+      signal: AbortSignal.timeout(10000),
+    });
+    const data = await r.json().catch(() => null);
+    const reply = data?.choices?.[0]?.message?.content?.trim();
+    if (r.ok && reply) return reply;
+    console.error('chat', model, r.status, JSON.stringify(data?.error ?? '').slice(0, 300));
+    return data?.error?.type === 'customer_verification_required' ? 'STOP' : null;
+  };
+  try {
+    for (const model of MODELS) { const reply = await ask(model); if (reply === 'STOP') return res.status(503).json({ error: 'Assistant is not connected' }); if (reply) return res.status(200).json({ reply }); }
+    for (const model of await freeTierModels(token)) { const reply = await ask(model); if (reply && reply !== 'STOP') return res.status(200).json({ reply }); }
+  } catch (e) { console.error('chat', e.name, e.message); }
   return res.status(502).json({ error: 'Assistant is busy' });
 }
