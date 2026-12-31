@@ -1,0 +1,16 @@
+{
+  "name": "jowieflores.tech",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.2",
+    "@fontsource/big-shoulders-stencil": "^6.0.3",
+    "astro": "^7.5.5",
+    "three": "^0.188.0"
+  }
+}

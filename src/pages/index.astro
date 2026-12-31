@@ -1,0 +1,141 @@
+---
+import Base from '../components/Base.astro';
+import Contact from '../components/Contact.astro';
+import Faq from '../components/Faq.astro';
+import Mark from '../components/Mark.astro';
+import p from '../data/profile.json';
+import services from '../data/services.json';
+import skills from '../data/skills.json';
+import projects from '../data/projects.json';
+import faq from '../data/faq.json';
+import quotes from '../data/testimonials.json';
+const featured = projects.filter((x) => x.featured);
+const [auto, ugc, web] = services;
+---
+<Base home path="/" faq={faq}
+  title="Jowie Flores | AI Automation, AI UGC and Web Development Freelancer"
+  description="One freelancer for AI automation, AI UGC videos, WordPress and custom websites, business systems and games. Based in the Philippines, working worldwide.">
+  <section class="hero" id="hero">
+    <div class="stage" id="stage">
+      <noscript><img class="poster" src="/hero-box.webp" alt="" width="1100" height="900" /></noscript>
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="hero-a" id="hero-a">
+        <h1 id="h1"><span>The total</span> <span>package</span> <span>freelancer</span></h1>
+        <p>I'm Jowie Flores. I build AI automations, AI UGC videos, websites, business systems and games, from the Philippines to wherever you are.</p>
+        <div class="btns"><a class="btn yellow" href={p.calendly} data-calendly>Book a free call</a><button class="btn line" type="button" data-chat-open>Ask my AI</button></div>
+      </div>
+      <div class="hero-b" id="hero-b" aria-hidden="true"><h2>One person packs it all, and ships it to you</h2></div>
+      <nav id="tags" aria-label="Services in the box">
+        <a class="tag" href="/ai-automation" data-item="nodes">AI automation</a>
+        <a class="tag" href="/ai-ugc" data-item="phone">AI UGC</a>
+        <a class="tag" href="/web-systems-games" data-item="browser">Websites</a>
+        <a class="tag" href="/web-systems-games#systems" data-item="dash">Systems</a>
+        <a class="tag" href="/web-systems-games#play" data-item="pad">Games</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="fields" aria-label="Choose a field">
+    <a class="field" href={`/${auto.slug}`}>
+      <h2>{auto.title}</h2>
+      <div class="art">
+        <svg class="mini-flow" viewBox="0 0 420 300" aria-hidden="true">
+          <path id="mf" d="M50 70H190Q210 70 210 90V130Q210 150 230 150H330Q350 150 350 170V210Q350 230 330 230H70" fill="none" stroke="#6f86ef" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round" />
+          {[[50, 70, 'Message'], [210, 110, 'AI agent'], [350, 190, 'Calendar'], [90, 230, 'Booked']].map(([x, y, t]) => <g><rect x={x - 48} y={y - 23} width="96" height="46" rx="8" fill="#fff" /><text x={x} y={y + 5} text-anchor="middle" font-size="16" font-weight="700" fill="#07123d">{t}</text></g>)}
+          <g><rect x="-13" y="-13" width="26" height="26" rx="3" fill="#d9a866" stroke="#07123d" stroke-width="3" /><path d="M-13 0H13" stroke="#ffd21f" stroke-width="5" /><animateMotion dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".5 0 .5 1"><mpath href="#mf" /></animateMotion></g>
+        </svg>
+      </div>
+      <div class="say"><p>{auto.line}</p><u>See AI automation</u></div>
+    </a>
+    <a class="field" href={`/${ugc.slug}`}>
+      <h2>{ugc.title}</h2>
+      <div class="art fan">
+        {['carbon', 'co2', 'collagen'].map((v) => <video data-lazy src={`/ugc/${v}.mp4`} poster={`/ugc/${v}.webp`} muted loop playsinline preload="none" aria-hidden="true"></video>)}
+      </div>
+      <div class="say"><p>{ugc.line}</p><u>See AI UGC</u></div>
+    </a>
+    <a class="field" href={`/${web.slug}`}>
+      <h2>{web.title}</h2>
+      <div class="art stack">
+        <img src="/shots/epiere-academy.webp" alt="" width="1280" height="809" loading="lazy" /><img src="/shots/bauan-msmcs.webp" alt="" width="1280" height="733" loading="lazy" /><img src="/shots/thirdys.webp" alt="" width="1280" height="806" loading="lazy" />
+      </div>
+      <div class="say"><p>{web.line}</p><u>See websites, systems and games</u></div>
+    </a>
+  </section>
+
+  <section class="pack sec" id="pack">
+    <div class="pack-head">
+      <h2 data-stretch>Pack your own box</h2>
+      <p class="lead">Tick everything your business needs. I'll turn it into one plan with one quote.</p>
+    </div>
+    <div class="pack-list" id="pack-list">
+      {skills.map(([name, , note]) => <label><input type="checkbox" value={name} /><b>{name}</b><small>{note}</small></label>)}
+    </div>
+    <div class="crate" id="crate">
+      <svg class="big" viewBox="0 0 240 170" aria-hidden="true" id="crate-art">
+        <path d="M30 62 4 40l58-18 58 34Z" fill="#c4914e" stroke="#07123d" stroke-width="4" stroke-linejoin="round" /><path d="M210 62l26-22-58-18-58 34Z" fill="#c4914e" stroke="#07123d" stroke-width="4" stroke-linejoin="round" />
+        <path d="M30 60h180v100H30Z" fill="#e6bd84" stroke="#07123d" stroke-width="4" stroke-linejoin="round" /><path d="M104 62h32v34l-8-6-8 6-8-6-8 6Z" fill="#ffd21f" />
+        <text x="120" y="136" text-anchor="middle" font-family="'Big Shoulders Stencil'" font-weight="800" font-size="40" fill="#07123d" id="crate-n">Empty</text>
+      </svg>
+      <ul id="crate-items"><li class="none">Nothing packed yet. Tick an item and it drops in here.</li></ul>
+      <button class="btn" type="button" id="ship">Send this box to Jowie</button>
+      <div class="btns"><a class="btn line" href={p.calendly} data-calendly>Talk it through on a call</a></div>
+    </div>
+  </section>
+
+  <section class="work sec" id="work">
+    <div class="work-top"><h2 data-stretch>Recently shipped</h2><a class="btn line" href="/work">See all {projects.length} projects</a></div>
+    {featured.map((x, i) => (
+      <article class:list={['job', { dark: x.color === '#ff5a3c' }]} style={`--c:${x.color};--i:${i}`}>
+        {x.portrait
+          ? <div class="shot tall">{['collagen', 'carbon', 'wrinkle'].map((v) => <video data-lazy src={`/ugc/${v}.mp4`} poster={`/ugc/${v}.webp`} muted loop playsinline preload="none" aria-label={`Clip from an AI reel made for Epiere Skin`}></video>)}</div>
+          : <div class="shot"><img src={x.image} alt={`${x.name}, ${x.type.toLowerCase()} built by Jowie Flores`} loading="lazy" width="1280" height="760" /></div>}
+        <div class="info">
+          <p class="kind">{x.type}</p><h3>{x.name}</h3><p>{x.summary}</p>
+          <ul class="tags">{x.tags.map((t) => <li>{t}</li>)}</ul>
+          {x.url ? <p><a class="link" href={x.url} target={x.url.startsWith('http') ? '_blank' : undefined} rel="noopener">{x.url.startsWith('http') ? 'Visit the site' : 'Watch the reels'}</a></p> : <p><button class="btn line" type="button" data-shot={x.image} data-title={x.name} data-about={x.summary}>Look closer</button></p>}
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="route sec" id="how">
+    <h2 data-stretch>How your project travels</h2>
+    <div class="track" id="route">
+      <div class="van" aria-hidden="true"><Mark /></div>
+      <ol>
+        <li><h3>We talk</h3><p>A free 30-minute call. You explain the problem in plain words and I ask the questions that matter.</p></li>
+        <li><h3>You get a fixed quote</h3><p>What you'll receive, when, and for how much, in writing, before any work starts.</p></li>
+        <li><h3>I build and show you</h3><p>You see progress as it happens and can change direction early, while it's easy.</p></li>
+        <li><h3>It's delivered</h3><p>Live, documented and explained in a walkthrough. I stay reachable for support and what comes next.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  {quotes.length > 0 && (
+    <section class="sec" id="testimonials"><h2 data-stretch>What clients say</h2>
+      <div class="quotes">{quotes.map((q) => <blockquote><p>{q.quote}</p><footer><strong>{q.name}</strong><br />{q.role}</footer></blockquote>)}</div>
+    </section>
+  )}
+
+  <section class="about" id="about">
+    <figure><img src="/jowie-flores.webp" alt="Jowie Flores wearing a backwards navy cap and black sweater, with his name brushed behind him" loading="lazy" width="900" height="898" /></figure>
+    <div class="txt">
+      <h2 data-stretch>Hi, I'm Jowie</h2>
+      {p.bio.map((b) => <p class="lead">{b}</p>)}
+      <dl>
+        <dt>Based in</dt><dd>{p.location}</dd>
+        <dt>Works with</dt><dd>{p.serves.join(', ')}</dd>
+        <dt>Award</dt><dd>{p.award}</dd>
+        <dt>Tools</dt><dd>{p.tools.join(', ')}</dd>
+      </dl>
+    </div>
+  </section>
+
+  <Faq items={faq} />
+  <Contact />
+  <script>
+    const go = () => import('../scripts/box.js');
+    if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 600 }); else setTimeout(go, 80);
+  </script>
+</Base>

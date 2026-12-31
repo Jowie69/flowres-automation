@@ -1,0 +1,31 @@
+---
+import Service from '../components/Service.astro';
+import Card from '../components/Card.astro';
+import projects from '../data/projects.json';
+const items = projects.filter((x) => x.field === 'ai-automation');
+const faq = [
+  ['What can AI automation do for a small business?', 'It can answer messages and calls, qualify leads, book appointments, update your CRM, send follow-ups, sort files and prepare reports without someone doing each step by hand.'],
+  ['Which tools does Jowie Flores use for automation?', 'Mainly n8n, Make, Zapier and GoHighLevel, with OpenAI, Claude or Gemini for the AI part and VAPI with ElevenLabs for voice.'],
+  ['How long does an automation take to build?', 'A simple workflow usually takes 3 to 5 days. A larger system usually takes 1 to 2 weeks.'],
+  ['Will a person still be able to step in?', 'Yes. Each agent can hand the conversation to you or your team when a question is sensitive, unusual or ready to close.'],
+  ['Do I need my own n8n, Make or Zapier account?', 'The workflow runs in your own accounts, so you keep control of it. Jowie helps you set them up if you do not have them yet.'],
+];
+---
+<Service slug="ai-automation" faq={faq} h1="AI automation that works while you sleep">
+  <section class="flow sec" id="demo">
+    <h2 data-stretch>Watch a message become a booking</h2>
+    <p class="lead" style="margin-top:1.2rem">Pick a situation and send it through. This is a simulation of how the workflows below behave.</p>
+    <div class="flow-box" id="flow">
+      <div class="flow-bar">
+        <button type="button" value="0" aria-pressed="true">Facebook message</button><button type="button" value="1" aria-pressed="false">Missed call</button><button type="button" value="2" aria-pressed="false">Staff question</button>
+        <button type="button" class="go">Send it through</button>
+      </div>
+      <div class="flow-main"><svg viewBox="0 0 820 400" id="flow-art" role="img" aria-label="Diagram of an automation: a trigger goes to an AI agent, which uses a knowledge base and memory, then an action and a reply"></svg><ol class="flow-log" id="flow-log" aria-live="polite" style="list-style:none"></ol></div>
+    </div>
+  </section>
+  <section class="sec" slot="after" style="background:var(--white)" id="workflows">
+    <h2 data-stretch style="margin-bottom:2.5rem">Real workflows, straight from the editor</h2>
+    <div class="grid">{items.map((x, i) => <Card x={x} span={['w8', 'w4', 'w4', 'w8'][i % 4]} />)}</div>
+  </section>
+  <script>import '../scripts/demo.js';</script>
+</Service>
