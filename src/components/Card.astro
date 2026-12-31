@@ -1,21 +1,10 @@
 ---
 const { x, span = '' } = Astro.props;
-const flow = x.field === 'ai-automation';
-const live = x.url?.startsWith('http');
+const flow = x.field === 'ai-automation', live = x.url?.startsWith('http');
+const Tag = x.url ? 'a' : 'button';
+const attrs = live ? { href: x.url, target: '_blank', rel: 'noopener' } : x.url ? { href: x.url } : { type: 'button', 'data-shot': x.image, 'data-title': x.name, 'data-about': x.summary };
 ---
-{live ? (
-  <a class={`card ${span}`} data-field={x.field} href={x.url} target="_blank" rel="noopener">
-    <div class="pic">{x.image ? <img src={x.image} alt={`${x.name}, ${x.type.toLowerCase()} by Jowie Flores`} loading="lazy" width="1280" height="800" /> : <div class="noimg" style="height:100%">{x.name}</div>}</div>
-    <h3>{x.name}</h3><p>{x.summary}</p><p class="meta">{x.type}{x.place && `, ${x.place}`}. Opens the live site.</p>
-  </a>
-) : x.url ? (
-  <a class={`card ${span}`} data-field={x.field} href={x.url}>
-    <div class="pic"><img src={x.image} alt={`Frame from ${x.name}`} loading="lazy" width="342" height="608" style="object-position:50% 30%" /></div>
-    <h3>{x.name}</h3><p>{x.summary}</p><p class="meta">{x.type}{x.place && `, ${x.place}`}</p>
-  </a>
-) : (
-  <button class={`card ${span}`} data-field={x.field} type="button" data-shot={x.image} data-title={x.name} data-about={x.summary}>
-    <div class="pic" style={flow ? 'background:#2d2e33' : undefined}><img src={x.image} alt={`${x.name}, ${x.type.toLowerCase()} by Jowie Flores`} loading="lazy" width="1280" height="800" style={flow ? 'object-position:50%' : undefined} /></div>
-    <h3>{x.name}</h3><p>{x.summary}</p><p class="meta">{x.type}{x.place && `, ${x.place}`}</p>
-  </button>
-)}
+<Tag class={`card ${span}`} data-field={x.field} {...attrs}>
+  <span class={`pic ${flow ? 'flowpic' : ''}`}>{x.image ? <img src={x.image} alt={`${x.name}, ${x.type.toLowerCase()} by Jowie Flores`} loading="lazy" decoding="async" width={x.portrait ? 342 : 1280} height={x.portrait ? 608 : 800} /> : <span class="noimg">{x.name}</span>}<i aria-hidden="true"></i></span>
+  <span class="cap"><strong>{x.name}</strong><span>{x.summary}</span><small>{x.type}{x.place && `, ${x.place}`}{live && '. Opens the live site'}</small></span>
+</Tag>

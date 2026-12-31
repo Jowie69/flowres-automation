@@ -1,141 +1,124 @@
 ---
 import Base from '../components/Base.astro';
+import Card from '../components/Card.astro';
 import Contact from '../components/Contact.astro';
 import Faq from '../components/Faq.astro';
 import Mark from '../components/Mark.astro';
+import Wall from '../components/Wall.astro';
 import p from '../data/profile.json';
+import chat from '../data/chat.json';
 import services from '../data/services.json';
 import skills from '../data/skills.json';
 import projects from '../data/projects.json';
 import faq from '../data/faq.json';
 import quotes from '../data/testimonials.json';
-const featured = projects.filter((x) => x.featured);
 const [auto, ugc, web] = services;
+const pick = (...s) => s.map((x) => projects.find((y) => y.slug === x));
+const groups = [
+  ['Websites', 'WordPress and custom code', pick('epiere-academy', 'thirdys')],
+  ['Systems', 'Software a team runs on', pick('bauan-msmcs', 'tris-hris')],
+  ['Automations', 'Agents that answer and act', pick('facebook-agent', 'rag-agents')],
+];
+const words = ['automations', 'AI videos', 'websites', 'systems', 'games', 'business'];
+const pains = ['Who has the latest file?', 'Waiting on the designer', 'That\'s not my part', 'Can you resend the brief?', 'The form never reached the CRM', 'Four invoices, one project', 'Who has the login?', 'The video doesn\'t match the site', 'Let me check with the developer', 'Can we all hop on a call?'];
+const steps = [
+  ['We talk', 'A free call. You explain the problem in plain words and I ask the questions that matter.'],
+  ['You get a fixed quote', 'What you\'ll receive, when, and for how much, in writing, before any work starts.'],
+  ['I build and show you', 'You see progress as it happens and can change direction early, while it\'s easy.'],
+  ['It goes live', 'Delivered, documented and explained in a walkthrough. I stay reachable for support.'],
+];
+const icons = ['M4 4h40v40H4Z', 'M24 3a21 21 0 1 0 0 42a21 21 0 1 0 0-42Z', 'M4 4A40 40 0 0 1 44 44H4Z', 'M44 4V24A20 20 0 0 0 24 44H4V4Z', 'M4 44 44 4V44Z', 'M4 4H24A20 20 0 0 1 44 24V44H24A20 20 0 0 1 4 24Z', 'M4 44V24A20 20 0 0 1 44 24V44Z', 'M24 3 45 24 24 45 3 24Z'];
 ---
 <Base home path="/" faq={faq}
   title="Jowie Flores | AI Automation, AI UGC and Web Development Freelancer"
   description="One freelancer for AI automation, AI UGC videos, WordPress and custom websites, business systems and games. Based in the Philippines, working worldwide.">
+  <div class="load" id="load" aria-hidden="true"><i class="v a"></i><i class="v b"></i><i class="h a"></i><i class="h b"></i><div><Mark /></div><span id="load-n">000</span></div>
+
   <section class="hero" id="hero">
-    <div class="stage" id="stage">
-      <noscript><img class="poster" src="/hero-box.webp" alt="" width="1100" height="900" /></noscript>
-      <canvas id="scene" aria-hidden="true"></canvas>
-      <div class="hero-a" id="hero-a">
-        <h1 id="h1"><span>The total</span> <span>package</span> <span>freelancer</span></h1>
-        <p>I'm Jowie Flores. I build AI automations, AI UGC videos, websites, business systems and games, from the Philippines to wherever you are.</p>
-        <div class="btns"><a class="btn yellow" href={p.calendly} data-calendly>Book a free call</a><button class="btn line" type="button" data-chat-open>Ask my AI</button></div>
+    <div class="stage">
+      <div class="hero-t" id="hero-t">
+        <h1><span class="sr">One freelancer for your whole business: AI automations, AI videos, websites, systems and games</span><span aria-hidden="true">One freelancer<br />for your <span class="swap" id="swap" data-words={JSON.stringify(words)}><span>business</span></span></span></h1>
+        <p class="lead">I'm Jowie Flores, the total package. AI automation, AI UGC, websites, systems and games, built by one person in the Philippines for clients worldwide.</p>
       </div>
-      <div class="hero-b" id="hero-b" aria-hidden="true"><h2>One person packs it all, and ships it to you</h2></div>
-      <nav id="tags" aria-label="Services in the box">
-        <a class="tag" href="/ai-automation" data-item="nodes">AI automation</a>
-        <a class="tag" href="/ai-ugc" data-item="phone">AI UGC</a>
-        <a class="tag" href="/web-systems-games" data-item="browser">Websites</a>
-        <a class="tag" href="/web-systems-games#systems" data-item="dash">Systems</a>
-        <a class="tag" href="/web-systems-games#play" data-item="pad">Games</a>
-      </nav>
+      <div class="frame" id="hero-f"><Wall src="/wall/home.webp" /><i></i><i></i><i></i><i></i></div>
+      <p class="hero-say" id="hero-say">Many pieces. One person who makes them fit.</p>
+      <div class="hero-ask" id="hero-ask">
+        <form class="askbar glass" id="ask"><label class="sr" for="ask-in">Ask Jowie's AI</label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4Z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" /></svg><input id="ask-in" autocomplete="off" maxlength="600" placeholder="Ask about my services, process or price" /><button>Ask my AI</button></form>
+        <div class="chips">{chat.suggestions.map((q) => <button type="button" class="glass" data-ask={q}>{q}</button>)}</div>
+      </div>
     </div>
   </section>
 
-  <section class="fields" aria-label="Choose a field">
-    <a class="field" href={`/${auto.slug}`}>
-      <h2>{auto.title}</h2>
-      <div class="art">
-        <svg class="mini-flow" viewBox="0 0 420 300" aria-hidden="true">
-          <path id="mf" d="M50 70H190Q210 70 210 90V130Q210 150 230 150H330Q350 150 350 170V210Q350 230 330 230H70" fill="none" stroke="#6f86ef" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round" />
-          {[[50, 70, 'Message'], [210, 110, 'AI agent'], [350, 190, 'Calendar'], [90, 230, 'Booked']].map(([x, y, t]) => <g><rect x={x - 48} y={y - 23} width="96" height="46" rx="8" fill="#fff" /><text x={x} y={y + 5} text-anchor="middle" font-size="16" font-weight="700" fill="#07123d">{t}</text></g>)}
-          <g><rect x="-13" y="-13" width="26" height="26" rx="3" fill="#d9a866" stroke="#07123d" stroke-width="3" /><path d="M-13 0H13" stroke="#ffd21f" stroke-width="5" /><animateMotion dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".5 0 .5 1"><mpath href="#mf" /></animateMotion></g>
-        </svg>
-      </div>
-      <div class="say"><p>{auto.line}</p><u>See AI automation</u></div>
-    </a>
-    <a class="field" href={`/${ugc.slug}`}>
-      <h2>{ugc.title}</h2>
-      <div class="art fan">
-        {['carbon', 'co2', 'collagen'].map((v) => <video data-lazy src={`/ugc/${v}.mp4`} poster={`/ugc/${v}.webp`} muted loop playsinline preload="none" aria-hidden="true"></video>)}
-      </div>
-      <div class="say"><p>{ugc.line}</p><u>See AI UGC</u></div>
-    </a>
-    <a class="field" href={`/${web.slug}`}>
-      <h2>{web.title}</h2>
-      <div class="art stack">
-        <img src="/shots/epiere-academy.webp" alt="" width="1280" height="809" loading="lazy" /><img src="/shots/bauan-msmcs.webp" alt="" width="1280" height="733" loading="lazy" /><img src="/shots/thirdys.webp" alt="" width="1280" height="806" loading="lazy" />
-      </div>
-      <div class="say"><p>{web.line}</p><u>See websites, systems and games</u></div>
-    </a>
+  <section class="intro sec" id="about">
+    <h2 class="side">Who you're hiring</h2>
+    <p class="say" data-words-in>I plan the automation, make the AI video, build the site it lands on and code the system behind it. You brief one person, and nothing gets lost between five.</p>
+    <figure class="glass"><img src="/jowie-flores.webp" alt="Jowie Flores wearing a backwards navy cap and black sweater, with his name brushed behind him" loading="lazy" decoding="async" width="900" height="898" /></figure>
+    <div class="facts">
+      <p>{p.bio[0]}</p>
+      <dl><dt>Based in</dt><dd>{p.location}</dd><dt>Works with</dt><dd>{p.serves.join(', ')}</dd><dt>Award</dt><dd>{p.award}</dd></dl>
+      <ul class="tools" aria-label="Tools">{p.tools.map((t) => <li>{t}</li>)}</ul>
+    </div>
   </section>
 
-  <section class="pack sec" id="pack">
-    <div class="pack-head">
-      <h2 data-stretch>Pack your own box</h2>
-      <p class="lead">Tick everything your business needs. I'll turn it into one plan with one quote.</p>
+  <section class="pain" id="pain">
+    <div class="pain-s">
+      <div class="px" id="px" aria-hidden="true">{Array.from({ length: 60 }, () => <i></i>)}</div>
+      <div class="cross" id="cross" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <h2 class="l" id="pain-l">Too many people to chase</h2>
+      <ul class="pills" id="pills">{pains.map((x) => <li class="glass">{x}</li>)}</ul>
+      <p class="r" id="pain-r">for one project that should just work</p>
+      <p class="so" id="pain-so">So hire one.</p>
     </div>
-    <div class="pack-list" id="pack-list">
-      {skills.map(([name, , note]) => <label><input type="checkbox" value={name} /><b>{name}</b><small>{note}</small></label>)}
-    </div>
-    <div class="crate" id="crate">
-      <svg class="big" viewBox="0 0 240 170" aria-hidden="true" id="crate-art">
-        <path d="M30 62 4 40l58-18 58 34Z" fill="#c4914e" stroke="#07123d" stroke-width="4" stroke-linejoin="round" /><path d="M210 62l26-22-58-18-58 34Z" fill="#c4914e" stroke="#07123d" stroke-width="4" stroke-linejoin="round" />
-        <path d="M30 60h180v100H30Z" fill="#e6bd84" stroke="#07123d" stroke-width="4" stroke-linejoin="round" /><path d="M104 62h32v34l-8-6-8 6-8-6-8 6Z" fill="#ffd21f" />
-        <text x="120" y="136" text-anchor="middle" font-family="'Big Shoulders Stencil'" font-weight="800" font-size="40" fill="#07123d" id="crate-n">Empty</text>
-      </svg>
-      <ul id="crate-items"><li class="none">Nothing packed yet. Tick an item and it drops in here.</li></ul>
-      <button class="btn" type="button" id="ship">Send this box to Jowie</button>
-      <div class="btns"><a class="btn line" href={p.calendly} data-calendly>Talk it through on a call</a></div>
-    </div>
+  </section>
+
+  <section class="deck sec" id="services">
+    <h2 data-rise>Pick your field, or take the whole package</h2>
+    <article class="sheet"><div class="glass">
+      <div class="tx"><h3>{auto.title}</h3><p>{auto.line}</p><ul>{auto.includes.slice(0, 4).map(([t]) => <li>{t}</li>)}</ul><a class="btn" href="/ai-automation">See AI automation</a></div>
+      <div class="vis"><svg class="mini" viewBox="0 0 520 400" aria-hidden="true">
+        <path id="mf" d="M90 90H250Q270 90 270 110V180Q270 200 290 200H410Q430 200 430 220V290Q430 310 410 310H110" fill="none" stroke="#8fb0ba" stroke-opacity=".5" stroke-width="2" />
+        {[[100, 90, 'New message'], [270, 145, 'AI agent'], [425, 250, 'Calendar'], [120, 310, 'Booked']].map(([x, y, t], i) => <g class="nd" style={`--i:${i}`}><rect x={x - 80} y={y - 30} width="160" height="60" rx="15" /><circle cx={x - 58} cy={y} r="6" /><text x={x - 42} y={y + 6}>{t}</text></g>)}
+        <circle r="8" fill="#ff7a3d"><animateMotion dur="4.500s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".5 0 .5 1"><mpath href="#mf" /></animateMotion></circle>
+      </svg></div></div></article>
+    <article class="sheet"><div class="glass">
+      <div class="tx"><h3>{ugc.title}</h3><p>{ugc.line}</p><ul>{ugc.includes.slice(0, 4).map(([t]) => <li>{t}</li>)}</ul><a class="btn" href="/ai-ugc">See AI UGC</a></div>
+      <div class="vis fan">{['carbon', 'wrinkle', 'collagen'].map((v) => <video data-lazy src={`/ugc/${v}.mp4`} poster={`/ugc/${v}.webp`} muted loop playsinline preload="none" aria-hidden="true"></video>)}</div></div></article>
+    <article class="sheet"><div class="glass">
+      <div class="tx"><h3>Websites and systems</h3><p>WordPress sites, custom-coded sites and the software your team runs on.</p><ul>{web.includes.slice(0, 4).map(([t]) => <li>{t}</li>)}</ul><a class="btn" href="/web-systems-games">See websites and systems</a></div>
+      <div class="vis pile">{['bauan-msmcs', 'thirdys', 'epiere-academy'].map((v) => <img src={`/shots/${v}.webp`} alt="" width="1280" height="806" loading="lazy" decoding="async" />)}</div></div></article>
+    <article class="sheet"><div class="glass">
+      <div class="tx"><h3>Games, design and support</h3><p>The rest of the package, from a playable game to a new logo.</p><ul><li>Browser games, artwork included</li><li>2D and 3D animation</li><li>Logo, graphic design and CAD drafting</li><li>Technical virtual assistance</li></ul><a class="btn" href="/web-systems-games#play">Play a game I built</a></div>
+      <div class="vis"><img class="fill" src="/shots/night-shift.webp" alt="" width="1200" height="800" loading="lazy" decoding="async" /></div></div></article>
   </section>
 
   <section class="work sec" id="work">
-    <div class="work-top"><h2 data-stretch>Recently shipped</h2><a class="btn line" href="/work">See all {projects.length} projects</a></div>
-    {featured.map((x, i) => (
-      <article class:list={['job', { dark: x.color === '#ff5a3c' }]} style={`--c:${x.color};--i:${i}`}>
-        {x.portrait
-          ? <div class="shot tall">{['collagen', 'carbon', 'wrinkle'].map((v) => <video data-lazy src={`/ugc/${v}.mp4`} poster={`/ugc/${v}.webp`} muted loop playsinline preload="none" aria-label={`Clip from an AI reel made for Epiere Skin`}></video>)}</div>
-          : <div class="shot"><img src={x.image} alt={`${x.name}, ${x.type.toLowerCase()} built by Jowie Flores`} loading="lazy" width="1280" height="760" /></div>}
-        <div class="info">
-          <p class="kind">{x.type}</p><h3>{x.name}</h3><p>{x.summary}</p>
-          <ul class="tags">{x.tags.map((t) => <li>{t}</li>)}</ul>
-          {x.url ? <p><a class="link" href={x.url} target={x.url.startsWith('http') ? '_blank' : undefined} rel="noopener">{x.url.startsWith('http') ? 'Visit the site' : 'Watch the reels'}</a></p> : <p><button class="btn line" type="button" data-shot={x.image} data-title={x.name} data-about={x.summary}>Look closer</button></p>}
-        </div>
-      </article>
-    ))}
+    <div class="work-top"><h2 data-rise>A few recent builds</h2><a class="btn line" href="/work">See all {projects.length} projects</a></div>
+    {groups.map(([t, d, xs]) => <div class="grp"><div class="grp-t"><h3>{t}</h3><p>{d}</p></div><div class="grp-g">{xs.map((x) => <Card x={x} />)}</div></div>)}
+    <div class="grp"><div class="grp-t"><h3>AI video</h3><p>Reels made for Epiere Skin, UK</p></div><div class="grp-g reels">{['collagen', 'carbon', 'hydra'].map((v) => <a class="card" href="/ai-ugc#reels" aria-label="Watch the AI reels"><span class="pic"><video data-lazy src={`/ugc/${v}.mp4`} poster={`/ugc/${v}.webp`} muted loop playsinline preload="none"></video><i aria-hidden="true"></i></span></a>)}</div></div>
   </section>
 
-  <section class="route sec" id="how">
-    <h2 data-stretch>How your project travels</h2>
-    <div class="track" id="route">
-      <div class="van" aria-hidden="true"><Mark /></div>
-      <ol>
-        <li><h3>We talk</h3><p>A free call. You explain the problem in plain words and I ask the questions that matter.</p></li>
-        <li><h3>You get a fixed quote</h3><p>What you'll receive, when, and for how much, in writing, before any work starts.</p></li>
-        <li><h3>I build and show you</h3><p>You see progress as it happens and can change direction early, while it's easy.</p></li>
-        <li><h3>It's delivered</h3><p>Live, documented and explained in a walkthrough. I stay reachable for support and what comes next.</p></li>
-      </ol>
+  <section class="pack sec" id="build">
+    <div class="pack-head"><h2 data-rise>Build your own package</h2><p class="lead">Switch on what your business needs. I'll turn it into one plan with one quote.</p></div>
+    <div class="pack-list" id="pack-list">{skills.map(([name, , note], i) => <label><input type="checkbox" value={name} /><svg viewBox="0 0 48 48" aria-hidden="true"><path d={icons[(i * 3 + (i >> 3)) % 8]} /></svg><b>{name}</b><small>{note}</small></label>)}</div>
+    <div class="pack-bar glass" id="pack-bar"><p><strong id="pack-n">Nothing picked yet</strong><span id="pack-items">Tap a tile to start.</span></p><button class="btn" type="button" id="ship">Send this to Jowie</button></div>
+  </section>
+
+  <section class="arc" id="how">
+    <div class="arc-s">
+      <h2 data-rise>How we get it done</h2>
+      <div class="wheel" id="wheel">
+        <svg viewBox="-1000 -1000 2000 2000" aria-hidden="true">{Array.from({ length: 240 }, (_, i) => <path d="M0-985V-955" transform={`rotate(${i * 1.5})`} />)}</svg>
+        <ol>{steps.map(([t, d], i) => <li style={`--i:${i}`}><div class="glass"><span class="n" aria-hidden="true">{i + 1}</span><h3>{t}</h3><p>{d}</p></div></li>)}</ol>
+      </div>
     </div>
   </section>
 
   {quotes.length > 0 && (
-    <section class="sec" id="testimonials"><h2 data-stretch>What clients say</h2>
-      <div class="quotes">{quotes.map((q) => <blockquote><p>{q.quote}</p><footer><strong>{q.name}</strong><br />{q.role}</footer></blockquote>)}</div>
+    <section class="sec" id="testimonials"><h2 data-rise>What clients say</h2>
+      <div class="quotes">{quotes.map((q) => <blockquote class="glass"><p>{q.quote}</p><footer><strong>{q.name}</strong><br />{q.role}</footer></blockquote>)}</div>
     </section>
   )}
 
-  <section class="about" id="about">
-    <figure><img src="/jowie-flores.webp" alt="Jowie Flores wearing a backwards navy cap and black sweater, with his name brushed behind him" loading="lazy" width="900" height="898" /></figure>
-    <div class="txt">
-      <h2 data-stretch>Hi, I'm Jowie</h2>
-      {p.bio.map((b) => <p class="lead">{b}</p>)}
-      <dl>
-        <dt>Based in</dt><dd>{p.location}</dd>
-        <dt>Works with</dt><dd>{p.serves.join(', ')}</dd>
-        <dt>Award</dt><dd>{p.award}</dd>
-        <dt>Tools</dt><dd>{p.tools.join(', ')}</dd>
-      </dl>
-    </div>
-  </section>
-
   <Faq items={faq} />
   <Contact />
-  <script>
-    const go = () => import('../scripts/box.js');
-    if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 600 }); else setTimeout(go, 80);
-  </script>
 </Base>

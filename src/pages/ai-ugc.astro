@@ -16,18 +16,18 @@ const pipes = [
   ['human-to-anime', 'Live action to anime', 'Real footage restyled as animation, with the movement kept intact.'],
 ];
 ---
-<Service slug="ai-ugc" tone="red" faq={faq} schema={schema} h1="AI UGC people stop scrolling for">
+<Service slug="ai-ugc" faq={faq} schema={schema} h1="AI UGC people stop scrolling for">
   <section class="ring-sec sec" id="reels">
-    <h2 data-stretch>Drag to spin. Tap to watch.</h2>
-    <p class="lead" style="margin-top:1.2rem">Reels and explainers made for Epiere Skin, an aesthetics clinic in Worthing, UK. The full library runs to more than 50 cuts in portrait and landscape.</p>
+    <h2 data-rise>Drag to spin. Tap to watch.</h2>
+    <p class="lead">Reels and explainers made for Epiere Skin, an aesthetics clinic in Worthing, UK. The full library runs to more than 50 cuts in portrait and landscape.</p>
     <div class="ring" id="ring"><div class="spin">
       {[...reels, ...reels, ...reels].map((r, i) => <button type="button" data-drive={r.drive} data-title={`${r.title}, for ${r.client}`} data-about={r.about} aria-label={`Watch ${r.title}`} tabindex={i < reels.length ? 0 : -1} aria-hidden={i < reels.length ? undefined : 'true'}><video src={`/ugc/${r.id}.mp4`} poster={`/ugc/${r.id}.webp`} muted loop playsinline preload="none"></video><span>{r.title}</span></button>)}
     </div></div>
   </section>
-  <section class="sec" slot="after" style="background:var(--white)">
-    <h2 data-stretch>Pipelines behind the camera that isn't there</h2>
-    <p class="lead" style="margin-top:1.2rem">I build the generation workflow too, so one good video becomes a repeatable series.</p>
-    <ul class="pipes">{pipes.map(([f, t, d]) => <li><img src={`/ugc/${f}.webp`} alt={`${t}: node workflow with generated scenes`} loading="lazy" width="1100" height="1085" /><h3>{t}</h3><p>{d}</p></li>)}</ul>
+  <section class="sec" slot="after">
+    <h2 data-rise>The pipelines behind the videos</h2>
+    <p class="lead">I build the generation workflow too, so one good video becomes a repeatable series.</p>
+    <ul class="pipes">{pipes.map(([f, t, d]) => <li><img src={`/ugc/${f}.webp`} alt={`${t}: node workflow with generated scenes`} loading="lazy" decoding="async" width="1100" height="1085" /><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </section>
   <script>import '../scripts/ring.js';</script>
 </Service>

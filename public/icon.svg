@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-    <path d="M32 5 57 18.5 32 32 7 18.5Z" fill="#ffd21f"/>
-  <path d="M7 18.5 32 32V60L7 46.5Z" fill="#d9a866"/>
-  <path d="M57 18.5 32 32V60L57 46.5Z" fill="#b98746"/>
-  <path d="M15.6 9.4 24.2 14 49 27.300 40.400 32" fill="none"/>
-  <path d="M44.200 11.600 19.500 25.250V32.500L23.500 34.600V27.400L48.300 13.800Z" fill="#fff"/>
-  <g fill="none" stroke="#07123d" stroke-width="4.600">
-    <path transform="matrix(1 .54 0 1 7 18.500)" d="M16.500 7.500V17.500a4.600 4.600 0 0 1-9.200 0V16" stroke="#07123d"/>
-    <path transform="matrix(1 -.54 0 1 32 32)" d="M8.500 23V7.800H19M8.500 15.200H17"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1a6070"/><stop offset="1" stop-color="#061317"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#g)"/><g transform="translate(9.500 9) scale(.72)"><path d="M33 8V41a12.500 12.500 0 0 1-12.500 12.500H8.500" stroke="#eaf1f3" stroke-width="10"/><path d="M42 13H57M42 32H52" stroke="#8ff5d6" stroke-width="10"/></g></svg>
