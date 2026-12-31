@@ -1,0 +1,140 @@
+[
+  {
+    "slug": "epiere-academy", "name": "Epiere Aesthetics Academy", "field": "web-systems-games", "type": "WordPress website",
+    "place": "Worthing, United Kingdom", "url": "https://academy.epiereaesthetics.uk/", "image": "/shots/epiere-academy.webp",
+    "summary": "A custom WordPress site for a nurse-led aesthetics training academy. Visitors tap a point on the face to find the right course, compare packages and book a training date.",
+    "tags": ["Custom theme", "Course booking", "Student login"], "featured": true, "color": "#6b4423"
+  },
+  {
+    "slug": "epiere-reels", "name": "Epiere Skin reels", "field": "ai-ugc", "type": "AI UGC and explainers",
+    "place": "Worthing, United Kingdom", "url": "/ai-ugc", "image": "/ugc/collagen.webp", "video": "/ugc/collagen.mp4", "portrait": true,
+    "summary": "AI-generated reels and treatment explainers that show what happens under the skin, cut in portrait and landscape for social and web.",
+    "tags": ["Script", "AI video", "Voice and captions"], "featured": true, "color": "#ff5a3c"
+  },
+  {
+    "slug": "thirdys", "name": "Thirdy's Hospitality Group", "field": "web-systems-games", "type": "Custom-coded website",
+    "place": "Legazpi City, Philippines", "url": "https://thirdys.site/", "image": "/shots/thirdys.webp",
+    "summary": "One site for three places to stay near Mayon Volcano, with a stay search, a property comparison and a local travel and food guide that brings people in from search.",
+    "tags": ["Custom code", "Booking flow", "Travel guide"], "featured": true, "color": "#b9522b"
+  },
+  {
+    "slug": "bauan-msmcs", "name": "Bauan Public Market system", "field": "web-systems-games", "type": "Management system",
+    "place": "Bauan, Batangas, Philippines", "url": "", "image": "/shots/bauan-msmcs.webp",
+    "summary": "A management system for a public market: stall owners, rent, payments, permits, violations and daily collections in one dashboard, with approvals and reports.",
+    "tags": ["Rent and collections", "Permits", "Roles and approvals"], "featured": true, "color": "#2446d3"
+  },
+  {
+    "slug": "tris-hris", "name": "TRI-S HRIS", "field": "web-systems-games", "type": "HR and payroll system",
+    "place": "Philippines", "url": "", "image": "/shots/tris-hris.webp",
+    "summary": "An HR information system for a manpower company: employee 201 files, contracts, recruitment, time clock, attendance, leave and payroll with government contribution tables.",
+    "tags": ["201 files", "Attendance", "Payroll"], "featured": true, "color": "#a92b26"
+  },
+  {
+    "slug": "facebook-agent", "name": "AI agent for Facebook", "field": "ai-automation", "type": "n8n workflow",
+    "place": "", "url": "", "image": "/shots/facebook-agent.webp",
+    "summary": "Reads page comments and messages, answers from a knowledge document and replies through the Facebook API, with memory of the conversation.",
+    "tags": ["n8n", "Gemini", "Facebook API"], "featured": true, "color": "#0a3cff"
+  },
+  {
+    "slug": "appointment-setter", "name": "AI appointment setter", "field": "ai-automation", "type": "n8n workflow",
+    "place": "", "url": "", "image": "/shots/appointment-setter.webp",
+    "summary": "Finds open slots, books, updates and cancels appointments, and writes the result back to the call log.",
+    "tags": ["n8n", "OpenAI", "Google Calendar"]
+  },
+  {
+    "slug": "rag-agents", "name": "RAG knowledge agent", "field": "ai-automation", "type": "n8n workflow",
+    "place": "", "url": "", "image": "/shots/rag-agents.webp",
+    "summary": "Watches a Google Drive folder, keeps a Supabase vector store up to date and answers questions from your own documents.",
+    "tags": ["n8n", "Supabase", "Gemini"]
+  },
+  {
+    "slug": "shorts-creator", "name": "Shorts and Reels publisher", "field": "ai-automation", "type": "n8n workflow",
+    "place": "", "url": "", "image": "/shots/shorts-creator.webp",
+    "summary": "Generates a short video from a prompt, waits for the render and publishes it to YouTube and Facebook.",
+    "tags": ["n8n", "YouTube", "Facebook"]
+  },
+  {
+    "slug": "jobs-scraper", "name": "Jobs scraper and resume tailor", "field": "ai-automation", "type": "n8n workflow",
+    "place": "", "url": "", "image": "/shots/jobs-scraper.webp",
+    "summary": "Collects job posts, scores them against a profile and drafts a tailored resume and cover letter.",
+    "tags": ["n8n", "OpenAI", "Google Sheets"]
+  },
+  {
+    "slug": "content-repurposing", "name": "Content repurposing", "field": "ai-automation", "type": "Zapier workflow",
+    "place": "", "url": "", "image": "/shots/content-repurposing.webp",
+    "summary": "One uploaded video becomes a transcript and platform-ready posts.",
+    "tags": ["Zapier", "ChatGPT", "Facebook Pages"]
+  },
+  {
+    "slug": "asana-crm", "name": "Asana lead engagement", "field": "ai-automation", "type": "Zapier workflow",
+    "place": "", "url": "", "image": "/shots/asana-crm.webp",
+    "summary": "Moves each lead through its stage in Asana and sends the right follow-up email for that stage.",
+    "tags": ["Zapier", "Asana", "Gmail"]
+  },
+  {
+    "slug": "lead-enrichment", "name": "Lead enrichment", "field": "ai-automation", "type": "Zapier workflow",
+    "place": "", "url": "", "image": "/shots/lead-enrichment.webp",
+    "summary": "Looks up company details for each new lead, sorts by priority, alerts the team and drafts the first email.",
+    "tags": ["Zapier", "Slack", "Google Sheets"]
+  },
+  {
+    "slug": "gmail-drive", "name": "Gmail to Drive sorter", "field": "ai-automation", "type": "Make scenario",
+    "place": "", "url": "", "image": "/shots/gmail-drive.webp",
+    "summary": "Reads each attachment, names it properly and files it in the right Drive folder.",
+    "tags": ["Make", "Gemini", "Google Drive"]
+  },
+  {
+    "slug": "xero-asana", "name": "Xero to Asana export", "field": "ai-automation", "type": "Make scenario",
+    "place": "", "url": "", "image": "/shots/xero-asana.webp",
+    "summary": "Pulls account transactions from Xero, builds the CSV and attaches it to the right Asana task.",
+    "tags": ["Make", "Xero", "Asana"]
+  },
+  {
+    "slug": "hiraya-hms", "name": "Hiraya hotel management system", "field": "web-systems-games", "type": "Management system",
+    "place": "Daet, Philippines", "url": "", "image": "/shots/hiraya-hms.webp",
+    "summary": "Reservations calendar, room blocking, guest profiles, housekeeping, point of sale and revenue reports for a hotel and events place.",
+    "tags": ["Reservations", "Housekeeping", "Supabase"]
+  },
+  {
+    "slug": "hiraya-site", "name": "Hiraya Hotel and Events Place", "field": "web-systems-games", "type": "Custom-coded website",
+    "place": "Daet, Philippines", "url": "https://hirayahotel.onrender.com/", "image": "/shots/hiraya-site.webp",
+    "summary": "Hotel website with rooms, event packages, a venue gallery and direct booking.",
+    "tags": ["Custom code", "Direct booking"]
+  },
+  {
+    "slug": "thirdys-hms", "name": "Thirdy's hotel management system", "field": "web-systems-games", "type": "Management system",
+    "place": "Legazpi City, Philippines", "url": "", "image": "/shots/thirdys-hms.webp",
+    "summary": "Master schedule synced with Google Calendar, plus reservations, inventory, staffing and reports.",
+    "tags": ["Google Calendar", "Staffing"]
+  },
+  {
+    "slug": "scrapeops", "name": "JFLOW ScrapeOps", "field": "web-systems-games", "type": "Dashboard",
+    "place": "", "url": "", "image": "/shots/scrapeops.webp",
+    "summary": "A control room for web scraping: jobs, proxies, data quality, alerts and CSV exports.",
+    "tags": ["Python", "Lead data", "Monitoring"]
+  },
+  {
+    "slug": "deped-hub", "name": "DepEd Teacher Hub", "field": "web-systems-games", "type": "Web app",
+    "place": "Philippines", "url": "https://depedhub-ni-jowie.netlify.app/", "image": "/shots/deped-hub.webp",
+    "summary": "School forms, class records and assessments for public school teachers in one dashboard.",
+    "tags": ["Subscription", "PDF export"]
+  },
+  {
+    "slug": "quil", "name": "Quil Your Host Buddy", "field": "web-systems-games", "type": "Custom-coded website",
+    "place": "Philippines", "url": "", "image": "/shots/quil.webp",
+    "summary": "Booking website for an event host and emcee, with a reel, gallery, reviews and schedule.",
+    "tags": ["Custom code", "Booking"]
+  },
+  {
+    "slug": "vortex", "name": "Project VORTEX", "field": "web-systems-games", "type": "Data dashboard",
+    "place": "Camarines Norte, Philippines", "url": "https://project-vortex.netlify.app/dashboard", "image": "/shots/vortex.webp",
+    "summary": "Extreme rainfall and infrastructure risk simulator with maps, return levels and printable reports.",
+    "tags": ["Maps", "Climate data"]
+  },
+  {
+    "slug": "deltfra", "name": "DELTFRA", "field": "web-systems-games", "type": "GIS platform",
+    "place": "Camarines Norte, Philippines", "url": "https://project-deltfra.netlify.app/", "image": "",
+    "summary": "Flood risk mapping for the Daet-Basud river basin using fractal analysis.",
+    "tags": ["GIS", "Risk mapping"]
+  }
+]

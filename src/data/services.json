@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "ai-automation",
+    "nav": "AI automation",
+    "title": "AI automation",
+    "line": "Agents and workflows that answer, book, sort and follow up while you do the real work.",
+    "seoTitle": "AI Automation Freelancer | n8n, Make, Zapier and GoHighLevel | Jowie Flores",
+    "seoDescription": "Hire Jowie Flores to build AI agents and automations in n8n, Make, Zapier and GoHighLevel: lead replies, appointment booking, CRM follow-up, RAG and voice.",
+    "answer": "AI automation connects the tools you already use and adds an AI agent where a person used to read, decide or reply. Jowie Flores builds these systems in n8n, Make, Zapier and GoHighLevel for businesses in the US, UK, Australia, Canada and Southeast Asia.",
+    "includes": [
+      ["Lead reply agents", "Answers Facebook, Instagram, WhatsApp, web chat and email, asks the qualifying questions and passes on the good ones."],
+      ["Appointment setters", "Reads the message, checks your calendar, books the slot and sends the reminder."],
+      ["AI voice receptionists", "Picks up calls with VAPI and ElevenLabs, answers common questions and books."],
+      ["RAG assistants", "Reads your documents and answers staff or customers from them, not from guesswork."],
+      ["CRM and pipeline automation", "GoHighLevel, HubSpot, Airtable and Asana kept in sync, with follow-up that never forgets."],
+      ["Web scraping and lead lists", "Collects, cleans and exports the data you have been copying by hand."]
+    ],
+    "time": "A simple workflow usually takes 3 to 5 days. A larger system usually takes 1 to 2 weeks."
+  },
+  {
+    "slug": "ai-ugc",
+    "nav": "AI UGC",
+    "title": "AI UGC and video",
+    "line": "Scroll-stopping reels, explainers and AI presenters, made without a film crew.",
+    "seoTitle": "AI UGC Creator | AI Reels, Explainers and Product Videos | Jowie Flores",
+    "seoDescription": "Jowie Flores creates AI UGC: vertical reels, treatment explainers, AI presenters and product videos, scripted, generated, voiced and edited. See real client reels.",
+    "answer": "AI UGC is short-form video in the style of creator content, made with generative AI instead of a camera crew. Jowie Flores scripts, generates, voices and edits AI reels and explainers, delivered in portrait for Reels, TikTok and Shorts and in landscape for websites and YouTube.",
+    "includes": [
+      ["Reels and Shorts", "Hook, script, visuals, voice and captions, cut for Instagram, TikTok, Facebook and YouTube."],
+      ["Explainer videos", "Things a camera cannot film, such as what happens under the skin, shown clearly."],
+      ["AI presenters", "A consistent character who can wear, hold and talk about your product."],
+      ["Product and affiliate ads", "Several hooks and angles from one product, ready to test."],
+      ["Style transfer", "Real footage turned into anime or illustrated motion."],
+      ["Auto-publishing", "Pair it with an automation that captions, schedules and posts for you."]
+    ],
+    "time": "Allow 2 to 5 days per video. Batches are planned as a schedule."
+  },
+  {
+    "slug": "web-systems-games",
+    "nav": "Web, systems and games",
+    "title": "Web, systems and games",
+    "line": "WordPress sites, custom-coded sites, business systems and games you can actually play.",
+    "seoTitle": "WordPress, Web App and Game Developer | Jowie Flores, Philippines",
+    "seoDescription": "Custom WordPress themes, hand-coded websites, HRIS, hotel and market management systems, dashboards and browser games, built by Jowie Flores. See live projects.",
+    "answer": "Jowie Flores designs and builds WordPress websites, custom-coded websites, management systems and browser games. Recent work includes a course-booking site for a UK aesthetics academy, a hospitality group site, an HR information system and a public market management system.",
+    "includes": [
+      ["WordPress websites", "A theme built for you, with content your team can edit and a shop or booking flow if you need one."],
+      ["Custom-coded websites", "Fast, animated and built from scratch, like this one."],
+      ["Business systems", "HR and payroll, hotel, market and booking systems with roles, records and reports."],
+      ["Dashboards and web apps", "Live data, maps and analytics on Supabase or PostgreSQL."],
+      ["Online stores", "WooCommerce and Shopify, with payments and order flows."],
+      ["Games", "Browser games and interactive pieces, including the artwork."]
+    ],
+    "time": "Business websites usually take 1 to 2 weeks. Full web apps and systems usually take 2 to 4 weeks."
+  }
+]

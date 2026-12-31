@@ -1,0 +1,18 @@
+[
+  ["AI agents and automation", "ai-automation", "n8n, Make, Zapier"],
+  ["AI voice receptionist", "ai-automation", "VAPI, ElevenLabs"],
+  ["GoHighLevel and CRM setup", "ai-automation", "Funnels, pipelines, calendars"],
+  ["Web scraping and lead lists", "ai-automation", "Python, Playwright"],
+  ["AI UGC reels", "ai-ugc", "Script to final cut"],
+  ["AI presenters and product ads", "ai-ugc", "ComfyUI, Magnific"],
+  ["Video editing", "ai-ugc", "Premiere Pro, CapCut"],
+  ["2D and 3D animation", "ai-ugc", "Blender"],
+  ["WordPress website", "web-systems-games", "Custom theme, WooCommerce"],
+  ["Custom-coded website", "web-systems-games", "Next.js, Astro, React"],
+  ["Business system or dashboard", "web-systems-games", "Supabase, PostgreSQL"],
+  ["Game development", "web-systems-games", "Code and assets"],
+  ["Logo and graphic design", "design", "Photoshop, Illustrator"],
+  ["CAD drafting", "design", "AutoCAD, SketchUp"],
+  ["Technical virtual assistance", "support", "Admin, CRM, documentation"],
+  ["SEO, AEO and GEO", "support", "Search and AI answers"]
+]
