@@ -54,7 +54,7 @@ if (swap && !still) {
     [...old.children].forEach((l, k) => l.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${60 + k * 9}px, ${-14 + Math.sin(k * 2) * 26}px) rotate(${10 + k * 4}deg)`, opacity: 0 }], { duration: 520, delay: (n - 1 - k) * 34, easing: 'cubic-bezier(.5,0,.9,.4)', fill: 'forwards' }));
     await wait(420 + n * 34); const nw = letters(words[i]); swap.replaceChildren(nw);
     [...nw.children].forEach((l, k) => l.animate([{ transform: 'translateY(.9em) rotate(14deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 620, delay: k * 30, easing: 'cubic-bezier(.2,.9,.25,1)', fill: 'backwards' }));
-    await wait(words[i] === 'whole business' ? 3600 : 2300); } })();
+    await wait(words[i] === 'business' ? 3600 : 2300); } })();
 }
 
 /* home: tiles join into one picture */
@@ -193,6 +193,6 @@ addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!chat.h
 form.addEventListener('submit', (e) => { e.preventDefault(); if (busy) return; const q = input.value; input.value = ''; send1(q); });
 $('#ask')?.addEventListener('submit', (e) => { e.preventDefault(); const i = $('#ask-in'), q = i.value.trim(); i.value = ''; openChat(q || undefined); });
 const wake = async () => { try { const { mountRobot } = await import('./robot.js'); robot = mountRobot($('#robot')); if (!robot) return; bot.classList.add('live'); await wait(700); robot.wave(); let told = false; try { told = !!sessionStorage.getItem('jf-hi'); sessionStorage.setItem('jf-hi', '1'); } catch {} if (!told) { await wait(2600); const past = () => !hero || scrollY > hero.offsetHeight - innerHeight * .4; while (!past()) await wait(600); if (chat.hidden) { hi.hidden = false; robot.wave(); setTimeout(() => { hi.hidden = true; }, 7000); } } } catch {} };
-const soon = () => ('requestIdleCallback' in window ? requestIdleCallback(wake, { timeout: 2500 }) : setTimeout(wake, 600)); if (document.readyState === 'complete') soon(); else addEventListener('load', soon);
+const soon = () => ('requestIdleCallback' in window ? requestIdleCallback(wake, { timeout: 1500 }) : wake()); const later = () => setTimeout(soon, 2200); if (document.readyState === 'complete') later(); else addEventListener('load', later);
 
 requestAnimationFrame(frame);

@@ -63,7 +63,7 @@ export const mount = (cv, { onReady } = {}) => {
   const S = { p: 0, on: false, ready: false, born: 0, over: 0, overTo: 0, m: [0, 0], mt: [0, 0], t0: performance.now() }; let W = 0, H = 0, dpr = 1, raf = 0;
   const size = () => { const r = cv.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 1.75); W = Math.max(1, Math.round(r.width * dpr)); H = Math.max(1, Math.round(r.height * dpr)); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } gl.viewport(0, 0, W, H); gl.uniform2f(U.uRes, W, H); const st = getComputedStyle(cv); gl.uniform2f(U.uGrid, +st.getPropertyValue('--cols') || 12, +st.getPropertyValue('--rows') || 3); if (still) draw(performance.now()); };
   const draw = (now) => {
-    if (S.ready) S.born = still ? 1 : Math.min(1, S.born + 1 / 95); S.over += (S.overTo - S.over) * .08; S.m[0] += (S.mt[0] - S.m[0]) * .13; S.m[1] += (S.mt[1] - S.m[1]) * .13;
+    if (S.ready) S.born = still ? 1 : Math.min(1, S.born + Math.min(60, now - (S.last || now)) / 1500); S.last = now; S.over += (S.overTo - S.over) * .08; S.m[0] += (S.mt[0] - S.m[0]) * .13; S.m[1] += (S.mt[1] - S.m[1]) * .13;
     gl.uniform1f(U.uT, still ? 4 : (now - S.t0) / 1000); gl.uniform1f(U.uP, S.p); gl.uniform1f(U.uIn, S.born); gl.uniform1f(U.uOver, S.over); gl.uniform2f(U.uMouse, S.m[0] * dpr, H - S.m[1] * dpr);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); if (S.ready) gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
