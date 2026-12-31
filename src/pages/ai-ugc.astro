@@ -1,0 +1,33 @@
+---
+import Service from '../components/Service.astro';
+import reels from '../data/reels.json';
+const site = 'https://www.jowieflores.tech';
+const faq = [
+  ['What is AI UGC?', 'AI UGC is short video in the style of user-generated content, such as reels, reviews and explainers, made with generative AI instead of filming with a creator or crew.'],
+  ['What do I need to send you?', 'Your product or service, who it is for, any brand rules, and examples of videos you like. Jowie can write the script or work from yours.'],
+  ['Which formats do I get?', 'Portrait 9:16 for Reels, TikTok and Shorts, and landscape 16:9 for websites and YouTube. Captions and voice-over are included when the video needs them.'],
+  ['How long does one video take?', 'Usually 2 to 5 days per video. Batches are planned as a schedule.'],
+  ['Should viewers be told a video is AI-made?', 'Yes. Instagram, TikTok and YouTube ask creators to label realistic AI content, and AI presenters should not be passed off as real customers. Jowie can help you label it properly.'],
+];
+const schema = reels.map((r) => ({ '@type': 'VideoObject', name: r.title, description: r.about, thumbnailUrl: `${site}/ugc/${r.id}.webp`, contentUrl: `${site}/ugc/${r.id}.mp4`, embedUrl: `https://drive.google.com/file/d/${r.drive}/preview`, uploadDate: '2026-12-31T00:00:00+08:00', duration: 'PT5S', creator: { '@id': `${site}/#person` } }));
+const pipes = [
+  ['influencer-video', 'AI influencer videos', 'One consistent character, placed in new scenes and set in motion.'],
+  ['influencer-ugc', 'UGC marketing sets', 'The same presenter with your clothes, products and locations, in many variations.'],
+  ['human-to-anime', 'Live action to anime', 'Real footage restyled as animation, with the movement kept intact.'],
+];
+---
+<Service slug="ai-ugc" tone="red" faq={faq} schema={schema} h1="AI UGC people stop scrolling for">
+  <section class="ring-sec sec" id="reels">
+    <h2 data-stretch>Drag to spin. Tap to watch.</h2>
+    <p class="lead" style="margin-top:1.2rem">Reels and explainers made for Epiere Skin, an aesthetics clinic in Worthing, UK. The full library runs to more than 50 cuts in portrait and landscape.</p>
+    <div class="ring" id="ring"><div class="spin">
+      {[...reels, ...reels, ...reels].map((r, i) => <button type="button" data-drive={r.drive} data-title={`${r.title}, for ${r.client}`} data-about={r.about} aria-label={`Watch ${r.title}`} tabindex={i < reels.length ? 0 : -1} aria-hidden={i < reels.length ? undefined : 'true'}><video src={`/ugc/${r.id}.mp4`} poster={`/ugc/${r.id}.webp`} muted loop playsinline preload="none"></video><span>{r.title}</span></button>)}
+    </div></div>
+  </section>
+  <section class="sec" slot="after" style="background:var(--white)">
+    <h2 data-stretch>Pipelines behind the camera that isn't there</h2>
+    <p class="lead" style="margin-top:1.2rem">I build the generation workflow too, so one good video becomes a repeatable series.</p>
+    <ul class="pipes">{pipes.map(([f, t, d]) => <li><img src={`/ugc/${f}.webp`} alt={`${t}: node workflow with generated scenes`} loading="lazy" width="1100" height="1085" /><h3>{t}</h3><p>{d}</p></li>)}</ul>
+  </section>
+  <script>import '../scripts/ring.js';</script>
+</Service>
