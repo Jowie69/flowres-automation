@@ -15,9 +15,9 @@ const topics = [
     'He builds WordPress and custom-coded websites, online stores, and business systems such as booking, HR and payroll, hotel and market management.', s['web-systems-games'].time],
 ];
 const practical = [
-  ['price', /price|pricing|cost|\brates?\b|how much|budget|charge|quote|magkano|\bfees?\b/i, () => 'You get a fixed quote before any work starts. It depends on the scope, so the quickest way to a number is a free 30-minute call or a short message.', ['book', 'whatsapp']],
+  ['price', /price|pricing|cost|\brates?\b|how much|budget|charge|quote|magkano|\bfees?\b/i, () => 'You get a fixed quote before any work starts. It depends on the scope, so the quickest way to a number is a free call or a short message.', ['book', 'whatsapp']],
   ['time', /how long|timeline|deadline|turnaround|how (soon|fast)|gaano katagal|\bdays\b|\bweeks?\b/i, (t) => t.map((x) => x[3]).filter(Boolean).join(' ') || faq[2][1], ['book']],
-  ['call', /\bcall\b|calendly|schedule a|meeting|consult|talk to (him|jowie)|book (a|with|jowie)/i, () => 'You can pick a time for a free 30-minute call here, and Calendly sends the invite.', ['book', 'whatsapp']],
+  ['call', /\bcall\b|calendly|schedule a|meeting|consult|talk to (him|jowie)|book (a|with|jowie)/i, () => 'You can pick a time for a free call here, and Calendly sends the invite.', ['book', 'whatsapp']],
   ['contact', /contact|e-?mail|phone|whats ?app|messenger|reach (him|jowie|you)|number/i, () => `You can reach Jowie on WhatsApp at ${profile.phoneDisplay} or at ${profile.email}.`, ['whatsapp', 'email', 'messenger']],
   ['work', /portfolio|sample|example|past work|previous|experience|clients?\b|show me|proof/i, () => "Recent work includes a WordPress site for Epiere Aesthetics Academy in the UK, AI reels for Epiere Skin, the Thirdy's Hospitality Group website, a public market management system and an HR and payroll system.", ['work', 'book']],
   ['where', /where|location|country|time ?zone|based|remote|philippines/i, () => `Jowie is based in ${profile.location} and works with clients in the United States, United Kingdom, Australia, Canada and Southeast Asia.`, ['book']],
