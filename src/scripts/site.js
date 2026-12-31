@@ -75,18 +75,19 @@ if (sayIn && !still) { const ws = split(sayIn), n = ws.length; scene(sayIn, ...p
 const pain = $('#pain');
 if (pain && !still) {
   const L = $('#pain-l'), R = $('#pain-r'), so = $('#pain-so'), X = $('#cross'), pills = $$('#pills li'), px = $$('#px i'), rnd = px.map((_, i) => (Math.sin(i * 91.7) * 43758.5) % 1).map(Math.abs);
-  scene(pain, ...pinned, (p, r) => {
+  let spots = []; const measure = () => { const ul = pills[0].parentElement; spots = pills.map((el) => [ul.offsetWidth / 2 - el.offsetLeft - el.offsetWidth / 2, ul.offsetHeight / 2 - el.offsetTop - el.offsetHeight / 2]); }; measure(); document.fonts.ready.then(measure); addEventListener('resize', measure);
+  scene(pain, ...pinned, (p) => {
     const w = innerWidth, h = innerHeight, small = w < 760, a = ease(seg(p, .02, .3)), z = ease(seg(p, .66, .8)), iw = mix(w * (small ? .8 : .62), w - (small ? 24 : 60), a), ih = mix(h * .42, h - (small ? 150 : 210), a);
     X.style.width = `${iw}px`; X.style.height = `${ih}px`; X.style.opacity = 1 - z; const dx = iw / 2 - 26, dy = ih / 2 - 26;
     L.style.transform = `translate(${-dx}px, ${-dy}px)`; R.style.transform = `translate(calc(-100% + ${dx - (small ? 60 : 130) * a}px), calc(-100% + ${dy}px))`; L.style.opacity = R.style.opacity = 1 - z;
-    pills.forEach((el, i) => { const u = out(seg(p, .2 + i * .028, .3 + i * .028)), b = el.getBoundingClientRect.call(el.parentElement), cx = b.width / 2 - el.offsetLeft - el.offsetWidth / 2, cy = b.height / 2 - el.offsetTop - el.offsetHeight / 2; el.style.transform = `translate(${cx * z}px, ${cy * z + (1 - u) * 40}px) scale(${mix(.5, 1, u) * (1 - z)})`; el.style.opacity = u * (1 - z); });
+    pills.forEach((el, i) => { const u = out(seg(p, .2 + i * .028, .3 + i * .028)), [cx, cy] = spots[i]; el.style.transform = `translate(${cx * z}px, ${cy * z + (1 - u) * 40}px) scale(${mix(.5, 1, u) * (1 - z)})`; el.style.opacity = u * (1 - z); });
     px.forEach((el, i) => { el.style.opacity = seg(p, .7 + rnd[i] * .14, .76 + rnd[i] * .14) * (.45 + rnd[i] * .55); }); const s = out(seg(p, .8, .92)); so.style.opacity = s; so.style.transform = `translate(-50%, -50%) scale(${mix(.8, 1, s)})`;
   });
 }
 
 /* home: stacked sheets */
 const sheets = $$('.sheet');
-if (sheets.length && !still) scene($('#services'), ...passing(1, 0), () => { if (innerWidth < 860) return sheets.forEach((s) => { s.firstElementChild.style.transform = ''; }); sheets.forEach((s, i) => { let d = 0; for (let k = i + 1; k < sheets.length; k++) d += 1 - seg(sheets[k].getBoundingClientRect().top, 110 + k * 16, innerHeight * .95); s.firstElementChild.style.transform = `scale(${1 - d * .035})`; s.firstElementChild.style.setProperty('--dim', d * .3); }); });
+if (sheets.length && !still) scene($('#services'), ...passing(1, 0), () => { if (innerWidth < 860) return sheets.forEach((s) => { s.firstElementChild.style.transform = ''; }); const tops = sheets.map((s) => s.getBoundingClientRect().top); sheets.forEach((s, i) => { let d = 0; for (let k = i + 1; k < sheets.length; k++) d += 1 - seg(tops[k], 110 + k * 16, innerHeight * .95); s.firstElementChild.style.transform = `scale(${1 - d * .035})`; s.firstElementChild.style.setProperty('--dim', d * .3); }); });
 
 /* home: steps on a wheel */
 const wheel = $('#wheel');
