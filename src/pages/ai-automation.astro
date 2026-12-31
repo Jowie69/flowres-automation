@@ -13,8 +13,8 @@ const faq = [
 ---
 <Service slug="ai-automation" faq={faq} h1="AI automation that works while you sleep">
   <section class="flow sec" id="demo">
-    <h2 data-stretch>Watch a message become a booking</h2>
-    <p class="lead" style="margin-top:1.2rem">Pick a situation and send it through. This is a simulation of how the workflows below behave.</p>
+    <h2 data-rise>Watch a message become a booking</h2>
+    <p class="lead">Pick a situation and send it through. This is a simulation of how the workflows below behave.</p>
     <div class="flow-box" id="flow">
       <div class="flow-bar">
         <button type="button" value="0" aria-pressed="true">Facebook message</button><button type="button" value="1" aria-pressed="false">Missed call</button><button type="button" value="2" aria-pressed="false">Staff question</button>
@@ -23,8 +23,8 @@ const faq = [
       <div class="flow-main"><svg viewBox="0 0 820 400" id="flow-art" role="img" aria-label="Diagram of an automation: a trigger goes to an AI agent, which uses a knowledge base and memory, then an action and a reply"></svg><ol class="flow-log" id="flow-log" aria-live="polite" style="list-style:none"></ol></div>
     </div>
   </section>
-  <section class="sec" slot="after" style="background:var(--white)" id="workflows">
-    <h2 data-stretch style="margin-bottom:2.5rem">Real workflows, straight from the editor</h2>
+  <section class="sec" slot="after" id="workflows">
+    <h2 data-rise class="mb">Real workflows, straight from the editor</h2>
     <div class="grid">{items.map((x, i) => <Card x={x} span={['w8', 'w4', 'w4', 'w8'][i % 4]} />)}</div>
   </section>
   <script>import '../scripts/demo.js';</script>

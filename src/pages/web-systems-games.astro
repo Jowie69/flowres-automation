@@ -13,20 +13,20 @@ const faq = [
   ['Will my site be ready for Google and AI search?', 'Yes. Sites are built with clean page structure, structured data, fast loading and clear answers that search engines and AI assistants can quote.'],
 ];
 ---
-<Service slug="web-systems-games" tone="yellow" faq={faq} h1="Websites, systems and games, built to be used">
-  <section class="sec" style="background:var(--white)" id="websites">
-    <h2 data-stretch style="margin-bottom:2.5rem">Websites</h2>
+<Service slug="web-systems-games" faq={faq} h1="Websites, systems and games, built to be used">
+  <section class="sec" id="websites">
+    <h2 data-rise class="mb">Websites</h2>
     <div class="grid">{sites.map((x, i) => <Card x={x} span={['w8', 'w4', 'w4', 'w8'][i % 4]} />)}</div>
   </section>
   <section class="sec" id="systems">
-    <h2 data-stretch style="margin-bottom:2.5rem">Systems and dashboards</h2>
+    <h2 data-rise class="mb">Systems and dashboards</h2>
     <div class="grid">{systems.map((x) => <Card x={x} />)}</div>
   </section>
   <section class="game sec" id="play">
-    <h2 data-stretch>And games. Here's one.</h2>
-    <p class="lead" style="margin-top:1.2rem">Pack the Box, made for this site. Catch what belongs, dodge the bugs. Use your mouse, finger or arrow keys.</p>
-    <div class="cab"><canvas id="game" tabindex="0" aria-label="Pack the Box, a catching game. Use the left and right arrow keys to move the box."></canvas>
-      <div class="over" id="over"><h3 id="over-t">Pack the Box</h3><p id="over-p">You have 30 seconds and three lives.</p><div class="btns" style="justify-content:center"><button class="btn yellow" type="button" id="game-go">Play</button><a class="btn line" href="#contact" id="game-cta" hidden>I want a game like this</a></div></div>
+    <h2 data-rise>And games. Here's one.</h2>
+    <p class="lead">Night Shift, made for this site. Catch the good work, dodge the bugs. Use your mouse, finger or arrow keys.</p>
+    <div class="cab"><canvas id="game" tabindex="0" aria-label="Night Shift, a catching game. Use the left and right arrow keys to move the robot."></canvas>
+      <div class="over" id="over"><h3 id="over-t">Night Shift</h3><p id="over-p">You have 30 seconds and three lives.</p><div class="btns" style="justify-content:center"><button class="btn" type="button" id="game-go">Play</button><a class="btn line" href="#contact" id="game-cta" hidden>I want a game like this</a></div></div>
     </div>
   </section>
   <script>import '../scripts/game.js';</script>
