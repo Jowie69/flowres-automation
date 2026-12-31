@@ -60,19 +60,22 @@ export const mount = (cv, { onReady } = {}) => {
   const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null; gl.useProgram(pr);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'p'); const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const U = Object.fromEntries(['uRes', 'uGrid', 'uMouse', 'uT', 'uP', 'uIn', 'uAsp', 'uOver'].map((k) => [k, gl.getUniformLocation(pr, k)]));
-  const S = { p: 0, on: false, ready: false, born: 0, over: 0, overTo: 0, m: [0, 0], mt: [0, 0], t0: performance.now() }; let W = 0, H = 0, dpr = 1, raf = 0;
+  const S = { p: 0, q: 0, qTo: 0, fold: 0, next: null, on: false, ready: false, born: 0, over: 0, overTo: 0, m: [0, 0], mt: [0, 0], t0: performance.now() }; let W = 0, H = 0, dpr = 1, raf = 0;
   const size = () => { const r = cv.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 1.75); W = Math.max(1, Math.round(r.width * dpr)); H = Math.max(1, Math.round(r.height * dpr)); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } gl.viewport(0, 0, W, H); gl.uniform2f(U.uRes, W, H); const st = getComputedStyle(cv); gl.uniform2f(U.uGrid, +st.getPropertyValue('--cols') || 12, +st.getPropertyValue('--rows') || 3); if (still) draw(performance.now()); };
+  const paint = (src) => { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src); gl.generateMipmap(gl.TEXTURE_2D); gl.uniform1f(U.uAsp, src.width / src.height); };
   const draw = (now) => {
-    if (S.ready) S.born = still ? 1 : Math.min(1, S.born + Math.min(60, now - (S.last || now)) / 1500); S.last = now; S.over += (S.overTo - S.over) * .08; S.m[0] += (S.mt[0] - S.m[0]) * .13; S.m[1] += (S.mt[1] - S.m[1]) * .13;
-    gl.uniform1f(U.uT, still ? 4 : (now - S.t0) / 1000); gl.uniform1f(U.uP, S.p); gl.uniform1f(U.uIn, S.born); gl.uniform1f(U.uOver, S.over); gl.uniform2f(U.uMouse, S.m[0] * dpr, H - S.m[1] * dpr);
+    const dt = Math.min(60, now - (S.last || now));
+    if (S.ready) S.born = still ? 1 : Math.min(1, S.born + dt / 1500); S.last = now; S.over += (S.overTo - S.over) * .08; S.m[0] += (S.mt[0] - S.m[0]) * .13; S.m[1] += (S.mt[1] - S.m[1]) * .13;
+    gl.uniform1f(U.uT, still ? 4 : (now - S.t0) / 1000); if (S.next) { S.fold = still ? 1 : Math.min(1, S.fold + dt / 420); if (S.fold === 1) { paint(S.next); S.next = null; S.q = still ? S.qTo : 0; } } else S.fold = Math.max(0, S.fold - dt / 700); if (!S.next && S.fold < .6) S.q += (S.qTo - S.q) * (still ? 1 : .095);
+    const e = S.fold * S.fold * (3 - 2 * S.fold); gl.uniform1f(U.uP, Math.max(S.p, S.q)); gl.uniform1f(U.uIn, S.born * (1 - e)); gl.uniform1f(U.uOver, S.over); gl.uniform2f(U.uMouse, S.m[0] * dpr, H - S.m[1] * dpr);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); if (S.ready) gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
   const tick = (now) => { if (!S.on) return; draw(now); if (!still) raf = requestAnimationFrame(tick); };
   const img = new Image(); img.src = innerWidth < 700 ? cv.dataset.wall.replace('.webp', '-m.webp') : cv.dataset.wall;
-  img.decode().then(() => { gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT); gl.uniform1f(U.uAsp, img.width / img.height); S.ready = true; size(); cv.classList.add('ready'); onReady?.(); if (still) draw(0); }).catch(() => {});
+  img.decode().then(() => { gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); paint(img); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT); S.ready = true; size(); cv.classList.add('ready'); onReady?.(); if (still) draw(0); }).catch(() => {});
   new IntersectionObserver(([e]) => { const was = S.on; S.on = e.isIntersecting; if (S.on && !was) { cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); } }).observe(cv);
   new ResizeObserver(size).observe(cv); size();
   cv.parentElement.addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); S.mt = [e.clientX - r.left, e.clientY - r.top]; if (!S.overTo) { S.overTo = 1; S.m = [...S.mt]; } }, { passive: true });
   cv.parentElement.addEventListener('pointerleave', () => { S.overTo = 0; });
-  return { set: (p) => { S.p = p; if (still) draw(0); } };
+  return { aspect: () => W / H, swap: (src) => { S.next = src || img; S.qTo = src ? 1 : 0; if (still) { S.last = 0; draw(0); draw(0); } }, set: (p) => { S.p = p; if (still) draw(0); } };
 };

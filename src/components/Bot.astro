@@ -5,6 +5,7 @@ import chat from '../data/chat.json';
   <div class="chat glass" id="chat" hidden role="dialog" aria-label="Chat with Jowie's AI assistant">
     <header><div><b>Jowie AI</b><span id="chat-state">Ready when you are</span></div><button type="button" data-chat-close>Close</button></header>
     <div class="log" id="chat-log" aria-live="polite"></div>
+    <button class="human" type="button" id="chat-human">Send this to Jowie instead</button>
     <form id="chat-form"><label class="sr" for="chat-in">Your question</label><input id="chat-in" maxlength="600" autocomplete="off" placeholder="Type your question" /><button>Send</button></form>
     <p class="fine">AI answers, powered by Botpress, can be wrong. Jowie confirms prices and dates himself. Please don't share passwords or private details.</p>
   </div>

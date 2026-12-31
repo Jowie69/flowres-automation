@@ -1,0 +1,8 @@
+[
+  { "id": "website", "label": "I need a website", "topic": "a website", "text": "Hi Jowie, I need a website for my business. How would you build it, how long would it take and how much would it cost?" },
+  { "id": "automation", "label": "Automate my messages", "topic": "automation", "text": "Hi Jowie, I want to automate replies, bookings and follow-ups in my business. What would you set up, and how much would it cost?" },
+  { "id": "video", "label": "AI videos for my brand", "topic": "AI videos", "text": "Hi Jowie, I'd like AI videos for my brand. How does it work, how much is each video and how fast can you deliver?" },
+  { "id": "system", "label": "A system for my team", "topic": "a system for your team", "text": "Hi Jowie, my team needs a system or dashboard to run our work. What would you need from me to give a quote?" },
+  { "id": "fix", "label": "Fix what I have", "topic": "something that needs fixing", "text": "Hi Jowie, I already have a website or automation and it needs fixing or improving. Can you take a look?" },
+  { "id": "unsure", "label": "Not sure, help me choose", "topic": "what your business needs", "text": "Hi Jowie, I'm not sure what I need yet. I want more customers and less manual work. What would you suggest?" }
+]

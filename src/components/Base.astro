@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import Mark from './Mark.astro';
 import Bot from './Bot.astro';
+import Compose from './Compose.astro';
+import font from '@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2?url';
 import p from '../data/profile.json';
 import services from '../data/services.json';
 const { title, description, path = '/', image = '/og/home.jpg', schema = [], faq = null, crumbs = null, home = false } = Astro.props;
@@ -45,6 +47,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
     <meta name="author" content={p.name} />
     <meta name="google-site-verification" content="vhE54Oowig5Z0h3AGtkVxjOmgVyHqRTK1_rdzYidS-E" />
     <meta name="theme-color" content="#070b0e" />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icon-180.png" />
     <link rel="manifest" href="/site.webmanifest" />
@@ -69,8 +72,9 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
       <nav class="nav" id="nav" aria-label="Main">
         {services.map((s) => <a href={`/${s.slug}`} aria-current={path === `/${s.slug}` ? 'page' : undefined}>{s.nav}</a>)}
         <a href="/work" aria-current={path === '/work' ? 'page' : undefined}>Work</a>
+        <a class="only-m" href={p.calendly} data-calendly>Book a call</a>
       </nav>
-      <a class="btn small" href={p.calendly} data-calendly>Book a call</a>
+      <div class="head-r"><a class="book" href={p.calendly} data-calendly>Book a call</a><button class="btn small" type="button" data-msg>Message me</button></div>
       <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     </header>
     <main id="main"><slot /></main>
@@ -94,7 +98,13 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
     <dialog id="box-dialog" aria-label="Project preview">
       <div class="bar"><strong id="dlg-title"></strong><button type="button" data-dlg-close>Close</button></div>
       <div id="dlg-body"></div>
+      <div class="dlg-cta"><p>Want something like this?</p><button class="btn" type="button" id="dlg-ask">Message Jowie about it</button></div>
     </dialog>
+    <dialog id="msg-dialog" class="msgd" aria-label="Message Jowie" data-lenis-prevent>
+      <div class="bar"><div><strong>Message Jowie</strong><span>No call needed. Tap, send, done.</span></div><button type="button" data-msg-close>Close</button></div>
+      <Compose />
+    </dialog>
+    <script type="speculationrules" is:inline>{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}</script>
     <script>import '../scripts/site.js';</script>
   </body>
 </html>

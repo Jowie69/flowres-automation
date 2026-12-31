@@ -1,10 +1,16 @@
 ---
+import Compose from './Compose.astro';
 import p from '../data/profile.json';
 const marks = Array.from({ length: 60 }, (_, i) => i);
 ---
 <section class="contact sec" id="contact">
+  <div class="write glass">
+    <h2 data-rise>No call needed. Message me.</h2>
+    <p class="lead">Pick a ready-made message, add your email and send. It takes about ten seconds.</p>
+    <Compose id="compose-main" />
+  </div>
   <div class="when glass">
-    <h2 data-rise>Let's find a time</h2>
+    <h2 class="h3">Prefer to talk?</h2>
     <svg class="dial" id="dial" viewBox="-110 -110 220 220" role="img" aria-label="A clock showing the current time in the Philippines">
       <defs><radialGradient id="dg" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#1a6070" /><stop offset=".55" stop-color="#0c3540" /><stop offset="1" stop-color="#051519" /></radialGradient><linearGradient id="bz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe8eb" /><stop offset=".4" stop-color="#6d7f87" /><stop offset=".6" stop-color="#aebbc0" /><stop offset="1" stop-color="#3d4a50" /></linearGradient></defs>
       <circle r="106" fill="url(#bz)" /><circle r="98" fill="#071317" /><circle r="95" fill="url(#dg)" />
@@ -13,15 +19,6 @@ const marks = Array.from({ length: 60 }, (_, i) => i);
       <g id="sh"><path d="M-.9 24V-86H.9V24Z" fill="#ff7a3d" /><circle cy="-62" r="4.500" fill="#ff7a3d" /></g><circle r="5" fill="#dfe8eb" /><circle r="2" fill="#071317" />
     </svg>
     <p class="now"><strong id="ph-time">Philippine time</strong> <span id="ph-gap">where Jowie works, UTC+8</span></p>
-    <a class="btn" href={p.calendly} data-calendly>Book a free call</a>
+    <a class="btn line" href={p.calendly} data-calendly>Book a free call</a>
   </div>
-  <form class="glass" id="brief">
-    <h2 class="h3">Or send a short brief</h2>
-    <label>Your name<input name="name" autocomplete="name" required /></label>
-    <label>What you need<input name="need" placeholder="A booking website and an AI chat agent" required /></label>
-    <label>A few details<textarea name="details" placeholder="Your business, the problem, and when you need it"></textarea></label>
-    <div class="btns"><button class="btn" name="via" value="whatsapp">Send on WhatsApp</button><button class="btn line" name="via" value="email">Send by email</button></div>
-    <p class="note" role="status">This opens WhatsApp or your email app with the message written for you. You press send.</p>
-    <p class="ways"><a href={p.whatsapp} target="_blank" rel="noopener">WhatsApp {p.phoneDisplay}</a><a href={p.messenger} target="_blank" rel="noopener">Messenger</a><a href={`mailto:${p.email}`}>{p.email}</a></p>
-  </form>
 </section>
