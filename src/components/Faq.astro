@@ -1,0 +1,7 @@
+---
+const { items, title = 'Questions clients ask' } = Astro.props;
+---
+<section class="faq sec" id="faq">
+  <h2 data-stretch>{title}</h2>
+  <div>{items.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+</section>

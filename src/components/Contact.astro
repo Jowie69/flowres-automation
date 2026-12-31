@@ -1,0 +1,26 @@
+---
+import p from '../data/profile.json';
+---
+<section class="contact sec" id="contact">
+  <div>
+    <h2 data-stretch>Tell me what goes in the box</h2>
+    <p class="lead" style="margin-top:1.5rem">Send a short brief or pick a time. The first 30-minute call is free, and you leave it with a clear next step.</p>
+    <div class="btns" style="margin-top:1.6rem"><a class="btn yellow" href={p.calendly} data-calendly>Book a free call</a></div>
+    <div class="ways">
+      <a href={p.whatsapp} target="_blank" rel="noopener">WhatsApp {p.phoneDisplay}</a>
+      <a href={p.messenger} target="_blank" rel="noopener">Messenger</a>
+      <a href={`mailto:${p.email}`}>{p.email}</a>
+    </div>
+  </div>
+  <form class="label" id="brief">
+    <div class="bars" aria-hidden="true"></div>
+    <label>Your name<input name="name" autocomplete="name" required /></label>
+    <label>What you need<input name="need" placeholder="For example, a booking website and an AI chat agent" required /></label>
+    <label>A few details<textarea name="details" placeholder="Your business, the problem, and when you need it"></textarea></label>
+    <div class="btns">
+      <button class="btn" name="via" value="whatsapp">Send on WhatsApp</button>
+      <button class="btn line" name="via" value="email">Send by email</button>
+    </div>
+    <p class="note" role="status">This opens WhatsApp or your email app with the message written for you. You press send.</p>
+  </form>
+</section>

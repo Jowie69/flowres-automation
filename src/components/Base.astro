@@ -1,0 +1,98 @@
+---
+import '../styles/global.css';
+import Mark from './Mark.astro';
+import Kahon from './Kahon.astro';
+import p from '../data/profile.json';
+import services from '../data/services.json';
+const { title, description, path = '/', image = '/og/home.jpg', schema = [], faq = null, crumbs = null, home = false, solid = false, tone = '' } = Astro.props;
+const site = 'https://www.jowieflores.tech';
+const url = site + (path === '/' ? '/' : path);
+const id = (x) => `${site}/#${x}`;
+const graph = [
+  { '@type': 'WebSite', '@id': id('website'), url: site + '/', name: p.name, inLanguage: 'en', publisher: { '@id': id('person') } },
+  {
+    '@type': 'Person', '@id': id('person'), name: p.name, alternateName: p.fullName, url: site + '/', image: `${site}/jowie-flores.webp`,
+    jobTitle: ['AI automation specialist', 'AI UGC creator', 'Web, systems and game developer'], email: `mailto:${p.email}`, telephone: p.phone,
+    description: `${p.name} is a freelancer in the Philippines who builds AI automations, AI UGC videos, WordPress and custom-coded websites, business systems and games.`,
+    address: { '@type': 'PostalAddress', addressLocality: 'Daet', addressRegion: 'Camarines Norte', addressCountry: 'PH' },
+    award: p.award, knowsAbout: p.tools, knowsLanguage: ['en', 'fil'],
+    sameAs: [p.linkedin, p.upwork, p.onlinejobs, p.facebook, p.github],
+  },
+  {
+    '@type': 'ProfessionalService', '@id': id('business'), name: `${p.name}, freelance AI, video and web development`, url: site + '/', image: `${site}/og/home.jpg`, logo: `${site}/icon-512.png`,
+    founder: { '@id': id('person') }, email: p.email, telephone: p.phone,
+    address: { '@type': 'PostalAddress', addressLocality: 'Daet', addressRegion: 'Camarines Norte', addressCountry: 'PH' },
+    areaServed: p.serves.map((name) => ({ '@type': 'Place', name })),
+    contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: p.phone, email: p.email, url: p.calendly, availableLanguage: ['English', 'Filipino'] },
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Services', itemListElement: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', '@id': `${site}/${s.slug}#service`, name: s.title, url: `${site}/${s.slug}` } })) },
+  },
+  { '@type': home ? 'ProfilePage' : 'WebPage', '@id': url + '#page', url, name: title, description, isPartOf: { '@id': id('website') }, about: { '@id': id('person') }, ...(home ? { mainEntity: { '@id': id('person') } } : {}), primaryImageOfPage: site + image, inLanguage: 'en' },
+  ...(crumbs ? [{ '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ...crumbs].map(([name, to], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site + to })) }] : []),
+  ...(faq ? [{ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []),
+  ...schema,
+];
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta name="robots" content={Astro.props.noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+    <meta name="author" content={p.name} />
+    <meta name="theme-color" content="#0a3cff" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for AI assistants" />
+    <meta property="og:type" content={home ? 'profile' : 'website'} />
+    <meta property="og:site_name" content={p.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={site + image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${p.name}, the total package freelancer`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={ld} is:inline />
+  </head>
+  <body class:list={[{ home }]}>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class:list={['head', tone && 'dark', { solid }]} id="head">
+      <a class="brand" href="/" aria-label="Jowie Flores, home"><Mark /><span>Jowie Flores</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Main">
+        {services.map((s) => <a href={`/${s.slug}`} aria-current={path === `/${s.slug}` ? 'page' : undefined}>{s.nav}</a>)}
+        <a href="/work" aria-current={path === '/work' ? 'page' : undefined}>Work</a>
+        <a class="btn yellow" href={p.calendly} data-calendly>Book a call</a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="foot">
+      <div class="in">
+        <nav aria-label="Footer">
+          <a href="/">Home</a>
+          {services.map((s) => <a href={`/${s.slug}`}>{s.nav}</a>)}
+          <a href="/work">Work</a>
+          <a href={p.linkedin} rel="me noopener" target="_blank">LinkedIn</a>
+          <a href={p.upwork} rel="me noopener" target="_blank">Upwork</a>
+          <a href={p.onlinejobs} rel="me noopener" target="_blank">OnlineJobs.ph</a>
+          <a href={p.facebook} rel="me noopener" target="_blank">Facebook</a>
+          <a href={p.github} rel="me noopener" target="_blank">GitHub</a>
+        </nav>
+        <div class="big" aria-hidden="true" id="bigname">{[...'Jowie Flores'].map((c) => <span set:html={c === ' ' ? '&nbsp;' : c} />)}</div>
+        <p>Packed by hand in {p.location}. &copy; {new Date().getFullYear()} {p.name}</p>
+      </div>
+    </footer>
+    <Kahon />
+    <dialog id="box-dialog" aria-label="Project preview">
+      <div class="bar"><strong id="dlg-title"></strong><button type="button" data-dlg-close>Close</button></div>
+      <div id="dlg-body"></div>
+    </dialog>
+    <script>import '../scripts/site.js';</script>
+  </body>
+</html>
