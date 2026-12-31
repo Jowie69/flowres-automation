@@ -106,8 +106,8 @@ h2 + .lead { margin-top: 1.2rem; }
 /* hero */
 .hero { height: 215vh; }
 .stage { position: sticky; top: 0; height: 100svh; min-height: 40rem; overflow: clip; padding: 6.6rem var(--pad) 1.4rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.4rem; }
-.hero-t { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.5rem 4rem; align-items: end; }
-.swap { display: inline-block; white-space: nowrap; color: var(--lume); }
+.hero-t { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 1.5rem 3rem; align-items: end; }
+.hero-t h1 { white-space: nowrap; } .hero-t h1 .sr { white-space: normal; } .swap { display: inline-block; white-space: nowrap; color: var(--lume); }
 .swap span { display: inline-block; } .swap i { display: inline-block; font-style: normal; will-change: transform; }
 .hero .frame { width: min(100%, calc((100svh - 25.5rem) * 4)); margin-inline: auto; }
 .hero-ask { width: min(100%, 52rem); margin: -3.6rem auto 0; position: relative; z-index: 2; }
@@ -220,7 +220,6 @@ dialog { margin: auto; width: min(94vw, 68rem); max-height: 92vh; padding: 0; bo
 /* the robot and its chat */
 .bot { position: fixed; z-index: 60; right: 1.4rem; bottom: 1rem; }
 .bot-btn { position: absolute; right: 0; bottom: 0; width: 8.6rem; height: 10.9rem; padding: 0; border-radius: 2rem; transition: right .6s var(--ease); } .bot-btn > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .35s; } .bot-btn canvas { opacity: 0; } .live .bot-btn canvas { opacity: 1; } .live .bot-btn img { opacity: 0; }
-.bot-btn { filter: drop-shadow(0 14px 18px rgb(0 0 0 / .5)); }
 .open .bot-btn { right: 26rem; }
 .bot-hi { position: absolute; right: 7.6rem; bottom: 7.4rem; width: max-content; padding: .7rem 1.2rem; border-radius: 1.3rem 1.3rem .3rem 1.3rem; font-weight: 550; animation: pop .5s var(--ease); background-color: rgb(12 34 42 / .85); }
 @keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.92); } }
@@ -244,6 +243,7 @@ dialog { margin: auto; width: min(94vw, 68rem); max-height: 92vh; padding: 0; bo
 }
 @media (max-width: 760px) {
   :root { --h1: clamp(2.5rem, 11.6vw, 4rem); } .hero-t { gap: .9rem; } .stage { padding-top: 5.6rem; gap: 1rem; padding-bottom: 1rem; justify-content: flex-start; } .hero-ask { margin-top: -2.4rem; } .wall { --cols: 6 !important; --rows: 4 !important; } .hero .frame { width: min(100%, calc((100svh - 29rem) * 1.5)); min-width: 62%; } .hero-t .lead { font-size: 1.03rem; }
+  .swap { display: block; }
   .askbar { padding: .4rem .4rem .4rem 1rem; gap: .6rem; } .askbar input { height: 2.9rem; font-size: 1rem; } .askbar button { height: 2.9rem; padding: 0 1.1rem; } .chips { justify-content: flex-start; padding-right: 6rem; margin-inline: 0; } .chips button { font-size: .9rem; padding: .45rem .85rem; } .chips button:nth-child(n+4) { display: none; }
   .head { padding-left: 1rem; } .brand span { display: none; } dl { grid-template-columns: 6.5rem 1fr; } .grid { display: block; } .grid .card { margin-bottom: 2.4rem; } .grp-g { grid-template-columns: 1fr; } .reels { grid-template-columns: repeat(3, 1fr); gap: .6rem; } .incl, .pipes { grid-template-columns: 1fr; } .incl li::before { margin-bottom: 1.6rem; }
   .pack-list { grid-template-columns: 1fr 1fr; } .pack-list label { min-height: 10rem; padding: 1rem; } .pack-bar { flex-wrap: wrap; bottom: .8rem; padding: 1rem; margin-right: 0; } .pack-bar .btn { width: calc(100% - 6rem); } .pills li { padding: .5rem 1rem; font-size: .95rem; } .pills li:nth-child(n+7) { display: none; } .hero-say { bottom: 19svh; }
