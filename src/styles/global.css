@@ -256,3 +256,6 @@ dialog { margin: auto; width: min(94vw, 68rem); max-height: 92vh; padding: 0; bo
   .pain-s { padding: 6rem var(--pad); display: grid; gap: 2rem; } .pain-s > * { position: static; } .pain .l, .pain .r { width: auto; text-align: left; } .pills { transform: none; justify-content: flex-start; } .so { white-space: normal; }
   .wheel { position: static; width: auto; height: auto; transform: none; padding: 3rem var(--pad); } .wheel svg { display: none; } .wheel ol { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); } .wheel li, .wheel li > div { position: relative; left: 0; transform: none; width: auto; }
 }
+
+/* lets the booking popup keep its see-through background on a dark page */
+.calendly-overlay iframe { color-scheme: light; }
