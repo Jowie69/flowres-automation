@@ -27,7 +27,7 @@ const pipes = [
   <section class="sec" slot="after">
     <h2 data-rise>The pipelines behind the videos</h2>
     <p class="lead">I build the generation workflow too, so one good video becomes a repeatable series.</p>
-    <ul class="pipes">{pipes.map(([f, t, d]) => <li><img src={`/ugc/${f}.webp`} alt={`${t}: node workflow with generated scenes`} loading="lazy" width="1100" height="1085" /><h3>{t}</h3><p>{d}</p></li>)}</ul>
+    <ul class="pipes">{pipes.map(([f, t, d]) => <li><img src={`/ugc/${f}.webp`} alt={`${t}: node workflow with generated scenes`} loading="lazy" decoding="async" width="1100" height="1085" /><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </section>
   <script>import '../scripts/ring.js';</script>
 </Service>

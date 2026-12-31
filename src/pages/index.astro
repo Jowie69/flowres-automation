@@ -52,7 +52,7 @@ const icons = ['M4 4h40v40H4Z', 'M24 3a21 21 0 1 0 0 42a21 21 0 1 0 0-42Z', 'M4 
   <section class="intro sec" id="about">
     <h2 class="side">Who you're hiring</h2>
     <p class="say" data-words-in>I plan the automation, make the AI video, build the site it lands on and code the system behind it. You brief one person, and nothing gets lost between five.</p>
-    <figure class="glass"><img src="/jowie-flores.webp" alt="Jowie Flores wearing a backwards navy cap and black sweater, with his name brushed behind him" loading="lazy" width="900" height="898" /></figure>
+    <figure class="glass"><img src="/jowie-flores.webp" alt="Jowie Flores wearing a backwards navy cap and black sweater, with his name brushed behind him" loading="lazy" decoding="async" width="900" height="898" /></figure>
     <div class="facts">
       <p>{p.bio[0]}</p>
       <dl><dt>Based in</dt><dd>{p.location}</dd><dt>Works with</dt><dd>{p.serves.join(', ')}</dd><dt>Award</dt><dd>{p.award}</dd></dl>
@@ -85,10 +85,10 @@ const icons = ['M4 4h40v40H4Z', 'M24 3a21 21 0 1 0 0 42a21 21 0 1 0 0-42Z', 'M4 
       <div class="vis fan">{['carbon', 'wrinkle', 'collagen'].map((v) => <video data-lazy src={`/ugc/${v}.mp4`} poster={`/ugc/${v}.webp`} muted loop playsinline preload="none" aria-hidden="true"></video>)}</div></div></article>
     <article class="sheet"><div class="glass">
       <div class="tx"><h3>Websites and systems</h3><p>WordPress sites, custom-coded sites and the software your team runs on.</p><ul>{web.includes.slice(0, 4).map(([t]) => <li>{t}</li>)}</ul><a class="btn" href="/web-systems-games">See websites and systems</a></div>
-      <div class="vis pile">{['bauan-msmcs', 'thirdys', 'epiere-academy'].map((v) => <img src={`/shots/${v}.webp`} alt="" width="1280" height="806" loading="lazy" />)}</div></div></article>
+      <div class="vis pile">{['bauan-msmcs', 'thirdys', 'epiere-academy'].map((v) => <img src={`/shots/${v}.webp`} alt="" width="1280" height="806" loading="lazy" decoding="async" />)}</div></div></article>
     <article class="sheet"><div class="glass">
       <div class="tx"><h3>Games, design and support</h3><p>The rest of the package, from a playable game to a new logo.</p><ul><li>Browser games, artwork included</li><li>2D and 3D animation</li><li>Logo, graphic design and CAD drafting</li><li>Technical virtual assistance</li></ul><a class="btn" href="/web-systems-games#play">Play a game I built</a></div>
-      <div class="vis"><img class="fill" src="/shots/night-shift.webp" alt="" width="1200" height="800" loading="lazy" /></div></div></article>
+      <div class="vis"><img class="fill" src="/shots/night-shift.webp" alt="" width="1200" height="800" loading="lazy" decoding="async" /></div></div></article>
   </section>
 
   <section class="work sec" id="work">
