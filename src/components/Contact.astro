@@ -1,26 +1,27 @@
 ---
 import p from '../data/profile.json';
+const marks = Array.from({ length: 60 }, (_, i) => i);
 ---
 <section class="contact sec" id="contact">
-  <div>
-    <h2 data-stretch>Tell me what goes in the box</h2>
-    <p class="lead" style="margin-top:1.5rem">Send a short brief or pick a time. The first call is free, and you leave it with a clear next step.</p>
-    <div class="btns" style="margin-top:1.6rem"><a class="btn yellow" href={p.calendly} data-calendly>Book a free call</a></div>
-    <div class="ways">
-      <a href={p.whatsapp} target="_blank" rel="noopener">WhatsApp {p.phoneDisplay}</a>
-      <a href={p.messenger} target="_blank" rel="noopener">Messenger</a>
-      <a href={`mailto:${p.email}`}>{p.email}</a>
-    </div>
+  <div class="when glass">
+    <h2 data-rise>Let's find a time</h2>
+    <svg class="dial" id="dial" viewBox="-110 -110 220 220" role="img" aria-label="A clock showing the current time in the Philippines">
+      <defs><radialGradient id="dg" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#1a6070" /><stop offset=".55" stop-color="#0c3540" /><stop offset="1" stop-color="#051519" /></radialGradient><linearGradient id="bz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe8eb" /><stop offset=".4" stop-color="#6d7f87" /><stop offset=".6" stop-color="#aebbc0" /><stop offset="1" stop-color="#3d4a50" /></linearGradient></defs>
+      <circle r="106" fill="url(#bz)" /><circle r="98" fill="#071317" /><circle r="95" fill="url(#dg)" />
+      {marks.map((i) => i % 5 ? <rect x="-.6" y="-90" width="1.200" height="5" fill="#a7b8be" transform={`rotate(${i * 6})`} /> : i % 15 ? <circle cy="-78" r="5.600" fill="#c9ffee" transform={`rotate(${i * 6})`} /> : <rect x="-4.500" y="-88" width="9" height="20" rx="2" fill="#c9ffee" transform={`rotate(${i * 6})`} />)}
+      <g id="hh"><path d="M-3.500 12V-34L-8-40 0-56 8-40 3.500-34V12Z" fill="#e9f1f3" /><path d="M-3.500-41 0-49 3.500-41Z" fill="#8ff5d6" /></g><g id="mh"><path d="M-3 14V-76L0-82 3-76V14Z" fill="#e9f1f3" /><path d="M-1.200-30V-74H1.200V-30Z" fill="#8ff5d6" /></g>
+      <g id="sh"><path d="M-.9 24V-86H.9V24Z" fill="#ff7a3d" /><circle cy="-62" r="4.500" fill="#ff7a3d" /></g><circle r="5" fill="#dfe8eb" /><circle r="2" fill="#071317" />
+    </svg>
+    <p class="now"><strong id="ph-time">Philippine time</strong> <span id="ph-gap">where Jowie works, UTC+8</span></p>
+    <a class="btn" href={p.calendly} data-calendly>Book a free call</a>
   </div>
-  <form class="label" id="brief">
-    <div class="bars" aria-hidden="true"></div>
+  <form class="glass" id="brief">
+    <h2 class="h3">Or send a short brief</h2>
     <label>Your name<input name="name" autocomplete="name" required /></label>
-    <label>What you need<input name="need" placeholder="For example, a booking website and an AI chat agent" required /></label>
+    <label>What you need<input name="need" placeholder="A booking website and an AI chat agent" required /></label>
     <label>A few details<textarea name="details" placeholder="Your business, the problem, and when you need it"></textarea></label>
-    <div class="btns">
-      <button class="btn" name="via" value="whatsapp">Send on WhatsApp</button>
-      <button class="btn line" name="via" value="email">Send by email</button>
-    </div>
+    <div class="btns"><button class="btn" name="via" value="whatsapp">Send on WhatsApp</button><button class="btn line" name="via" value="email">Send by email</button></div>
     <p class="note" role="status">This opens WhatsApp or your email app with the message written for you. You press send.</p>
+    <p class="ways"><a href={p.whatsapp} target="_blank" rel="noopener">WhatsApp {p.phoneDisplay}</a><a href={p.messenger} target="_blank" rel="noopener">Messenger</a><a href={`mailto:${p.email}`}>{p.email}</a></p>
   </form>
 </section>

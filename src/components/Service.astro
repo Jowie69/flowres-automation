@@ -2,32 +2,31 @@
 import Base from './Base.astro';
 import Contact from './Contact.astro';
 import Faq from './Faq.astro';
+import Wall from './Wall.astro';
 import p from '../data/profile.json';
 import services from '../data/services.json';
-const { slug, tone = '', faq, schema = [], h1 } = Astro.props;
+const { slug, faq, schema = [], h1 } = Astro.props;
 const s = services.find((x) => x.slug === slug);
 const others = services.filter((x) => x.slug !== slug);
-const colors = { 'ai-automation': 'var(--deep)', 'ai-ugc': 'var(--red)', 'web-systems-games': 'var(--yellow)' };
+const asks = { 'ai-automation': 'What can AI automation do for my business?', 'ai-ugc': 'Can Jowie make AI UGC videos for my brand?', 'web-systems-games': 'Can Jowie build a website or a system for me?' };
 const site = 'https://www.jowieflores.tech';
 ---
-<Base tone={tone} path={`/${slug}`} title={s.seoTitle} description={s.seoDescription} image={`/og/${slug}.jpg`} faq={faq} crumbs={[[s.title, `/${slug}`]]}
+<Base path={`/${slug}`} title={s.seoTitle} description={s.seoDescription} image={`/og/${slug}.jpg`} faq={faq} crumbs={[[s.title, `/${slug}`]]}
   schema={[{ '@type': 'Service', '@id': `${site}/${slug}#service`, name: s.title, serviceType: s.title, description: s.answer, url: `${site}/${slug}`, provider: { '@id': `${site}/#person` }, areaServed: p.serves.map((name) => ({ '@type': 'Place', name })), hasOfferCatalog: { '@type': 'OfferCatalog', name: s.title, itemListElement: s.includes.map(([name, description]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, description } })) } }, ...schema]}>
-  <section class={`top with ${tone}`}>
-    <img class="float" src={`/art/${slug}.webp`} alt="" width="900" height="800" fetchpriority="high" data-drift />
-    <h1 data-stretch>{h1 ?? s.title}</h1>
-    <p class="lead">{s.answer}</p>
-    <div class="btns"><a class={`btn ${tone ? '' : 'yellow'}`} href={p.calendly} data-calendly>Book a free call</a><button class="btn line" type="button" data-chat-open>Ask my AI</button></div>
+  <section class="top">
+    <div class="top-t"><h1 data-rise>{h1 ?? s.title}</h1><div><p class="lead">{s.answer}</p><div class="btns"><a class="btn" href={p.calendly} data-calendly>Book a free call</a><button class="btn line" type="button" data-ask={asks[slug]}>Ask my AI about this</button></div></div></div>
+    <div class="frame"><Wall src={`/wall/${slug}.webp`} /><i></i><i></i><i></i><i></i></div>
   </section>
   <slot />
   <section class="sec">
-    <h2 data-stretch>What I can build for you</h2>
+    <h2 data-rise>What I can build for you</h2>
     <ul class="incl">{s.includes.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
-    <p class="lead" style="margin-top:3rem;font-weight:600">{s.time}</p>
+    <p class="lead tm">{s.time}</p>
   </section>
   <slot name="after" />
   <Faq items={faq} />
   <Contact />
   <nav class="others" aria-label="Other services">
-    {others.map((o) => <a href={`/${o.slug}`} style={`background:${colors[o.slug]};color:${o.slug === 'ai-automation' ? '#fff' : 'var(--ink)'}`}><h2>{o.title}</h2><p>{o.line}</p></a>)}
+    {others.map((o) => <a class="glass" href={`/${o.slug}`}><h2>{o.title}</h2><p>{o.line}</p></a>)}
   </nav>
 </Base>

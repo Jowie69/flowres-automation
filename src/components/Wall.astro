@@ -1,0 +1,4 @@
+---
+const { src, cols = 12, rows = 3, ...rest } = Astro.props;
+---
+<div class="wall" style={`--cols:${cols};--rows:${rows};background-image:none`} {...rest}><noscript><img src={src} alt="" /></noscript><canvas data-wall={src} aria-hidden="true"></canvas></div>

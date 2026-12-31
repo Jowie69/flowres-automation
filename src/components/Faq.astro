@@ -1,7 +1,7 @@
 ---
-const { items, title = 'Questions clients ask' } = Astro.props;
+const { items, title = 'Good questions, straight answers' } = Astro.props;
 ---
 <section class="faq sec" id="faq">
-  <h2 data-stretch>{title}</h2>
-  <div>{items.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+  <h2 data-rise>{title}</h2>
+  <div>{items.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}</div>
 </section>

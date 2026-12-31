@@ -1,0 +1,16 @@
+---
+import chat from '../data/chat.json';
+---
+<aside class="bot" id="bot" aria-label="Jowie's AI assistant" data-lenis-prevent>
+  <div class="chat glass" id="chat" hidden role="dialog" aria-label="Chat with Jowie's AI assistant">
+    <header><div><b>Jowie AI</b><span id="chat-state">Ready when you are</span></div><button type="button" data-chat-close>Close</button></header>
+    <div class="log" id="chat-log" aria-live="polite"></div>
+    <form id="chat-form"><label class="sr" for="chat-in">Your question</label><input id="chat-in" maxlength="600" autocomplete="off" placeholder="Type your question" /><button>Send</button></form>
+    <p class="fine">AI answers, powered by Botpress, can be wrong. Jowie confirms prices and dates himself. Please don't share passwords or private details.</p>
+  </div>
+  <button class="bot-hi glass" id="bot-hi" type="button" data-chat-open hidden>Ask me anything about Jowie</button>
+  <button class="bot-btn" id="bot-btn" type="button" data-chat-open aria-label="Ask Jowie's AI assistant" aria-expanded="false" aria-controls="chat">
+    <img src="/robot.webp" alt="" width="340" height="430" /><canvas id="robot" aria-hidden="true"></canvas>
+  </button>
+</aside>
+<script type="application/json" id="chat-data" set:html={JSON.stringify(chat)} is:inline></script>
