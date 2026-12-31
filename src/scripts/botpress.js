@@ -7,12 +7,14 @@ const call = async (path, body) => {
   if (!r.ok) throw Object.assign(new Error('botpress'), { status: r.status }); return r.json();
 };
 const open = async () => { who = null; const u = await call('/users', {}); who = { key: u.key }; const c = await call('/conversations', {}); who.conv = c.conversation.id; try { sessionStorage.setItem('jf-bot', JSON.stringify(who)); } catch {} };
+let opening = null; const ready = () => (opening ??= open().finally(() => { opening = null; }));
+export const warm = () => { if (!who?.conv) ready().catch(() => {}); };
 export const reset = () => { who = null; try { sessionStorage.removeItem('jf-bot'); } catch {} };
 const say = (text) => call('/messages', { conversationId: who.conv, payload: { type: 'text', text } });
 
 // Sends one question and yields each reply as it arrives.
 export async function* ask(text) {
-  if (!who?.conv) await open();
+  if (!who?.conv) await ready();
   let sent; try { sent = await say(text); } catch (e) { if (!e.status || e.status >= 500) throw e; await open(); sent = await say(text); }
   const mine = sent.message, seen = new Set([mine.id]), t0 = Date.now(); let lastNew = 0, wait = 900, fails = 0;
   while (Date.now() - t0 < 45000) {

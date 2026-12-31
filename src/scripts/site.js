@@ -1,7 +1,8 @@
 import Lenis from 'lenis';
 import profile from '../data/profile.json';
+import messages from '../data/messages.json';
 import { localAnswer } from './answers.js';
-import { ask as askBot, reset } from './botpress.js';
+import { ask as askBot, reset, warm } from './botpress.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -10,7 +11,6 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /* smooth scrolling */
 const lenis = still ? null : new Lenis({ lerp: .11, anchors: { offset: -90 }, autoRaf: false });
-const goTo = (el) => (lenis ? lenis.scrollTo(el, { offset: -90 }) : el.scrollIntoView());
 
 /* header */
 const head = $('#head'), menu = $('.menu');
@@ -35,14 +35,6 @@ const frame = (t) => { lenis?.raf(t); runScenes(); requestAnimationFrame(frame);
 /* glass walls */
 let heroWall = null;
 $$('canvas[data-wall]').forEach(async (cv) => { const { mount } = await import('./glass.js'); const w = mount(cv); if (!w) { cv.parentElement.style.backgroundImage = `url(${cv.dataset.wall})`; return; } if (cv.closest('#hero')) heroWall = w; else scene(cv.closest('.frame'), ...passing(.75, .55), (p) => w.set(ease(seg(p, .35, 1)))); });
-
-/* home: opening */
-const load = $('#load');
-if (load) {
-  let seen = false; try { seen = !!sessionStorage.getItem('jf-in'); sessionStorage.setItem('jf-in', '1'); } catch {}
-  if (seen || still || scrollY > 60) load.remove();
-  else { const n = $('#load-n'), t0 = performance.now(), ms = 900; const f = (t) => { const u = clamp((t - t0) / ms); n.textContent = String(Math.round(ease(u) * 100)).padStart(3, '0'); load.style.setProperty('--p', ease(u)); if (u < 1) return requestAnimationFrame(f); load.classList.add('go'); setTimeout(() => load.remove(), 900); }; requestAnimationFrame(f); }
-}
 
 /* home: the changing word */
 const swap = $('#swap');
@@ -132,21 +124,50 @@ $('[data-dlg-close]').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 dlg.addEventListener('close', () => body.replaceChildren());
 
-/* brief */
-const send = (via, text, note) => {
-  if (via === 'email') location.href = `mailto:${profile.email}?subject=${encodeURIComponent('Project brief')}&body=${encodeURIComponent(text)}`;
-  else window.open(`${profile.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-  if (note) note.textContent = via === 'email' ? `Your email app should be open with the brief. If not, write to ${profile.email}.` : `WhatsApp should be open with the brief. If not, message ${profile.phoneDisplay}.`;
+/* messages: ready-made text, sent from the site or handed to Messenger, WhatsApp or email */
+const mail = /^[^\s@<>",;]+@[^\s@<>",;]+\.[a-z]{2,}$/i, msgd = $('#msg-dialog'), forms = $$('[data-compose]');
+let me = {}; try { me = JSON.parse(localStorage.getItem('jf-me') || '{}'); } catch {}
+const fill = (form, text, topic) => { const m = form.elements.message; m.value = text; m.dataset.topic = topic || ''; $$('[data-tpl]', form).forEach((b) => b.setAttribute('aria-pressed', messages.find((x) => x.id === b.dataset.tpl)?.text === text)); };
+const lead = (form, via) => { const e = form.elements; return { message: e.message.value.trim(), email: e.email.value.trim(), name: e.name.value.trim(), website: e.website.value, topic: e.message.dataset.topic || '', via, page: location.pathname }; };
+const HAND = {
+  messenger: (d) => { navigator.clipboard?.writeText(d.message).catch(() => {}); open(`${profile.messenger}?text=${encodeURIComponent(d.message)}`, '_blank', 'noopener'); return 'Messenger is open and your message is copied. If it isn\'t filled in, paste it and press send.'; },
+  whatsapp: (d) => { open(`${profile.whatsapp}?text=${encodeURIComponent(d.message)}`, '_blank', 'noopener'); return 'WhatsApp is open with your message ready. Just press send.'; },
+  email: (d) => { location.href = `mailto:${profile.email}?subject=${encodeURIComponent(d.topic ? `About ${d.topic}` : 'A project for you')}&body=${encodeURIComponent(d.message)}`; return `Your email app should be open. If not, write to ${profile.email}.`; },
 };
-const brief = $('#brief');
-brief?.addEventListener('submit', (e) => { e.preventDefault(); const d = new FormData(brief); const text = `Hi Jowie, I'm ${d.get('name')}.\n\nI need: ${d.get('need')}${d.get('details') ? `\n\n${d.get('details')}` : ''}`; send(e.submitter?.value ?? 'whatsapp', text, $('.note', brief)); });
+forms.forEach((form) => {
+  const e = form.elements, note = $('.note', form), go = $('.go', form), done = $('.done', form); if (me.email) e.email.value = me.email; if (me.name) e.name.value = me.name;
+  const say = (t, bad) => { note.textContent = t; note.classList.toggle('bad', !!bad); };
+  form.addEventListener('click', (ev) => {
+    const t = ev.target.closest('[data-tpl]'); if (t) { const m = messages.find((x) => x.id === t.dataset.tpl); fill(form, m.text, m.topic); (e.email.value ? go : e.email).focus({ preventScroll: true }); return; }
+    if (ev.target.closest('[data-again]')) { form.classList.remove('sent'); done.hidden = true; e.message.value = ''; return e.message.focus(); }
+    const v = ev.target.closest('[data-via]'); if (!v) return; const d = lead(form, v.dataset.via); if (!d.message) { say('Tap a ready-made message first, or write your own.', true); return e.message.focus(); }
+    if (mail.test(d.email)) fetch('/api/lead', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) }).catch(() => {});
+    say(HAND[v.dataset.via](d));
+  });
+  e.message.addEventListener('input', () => $$('[data-tpl]', form).forEach((b) => b.setAttribute('aria-pressed', false)));
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault(); const d = lead(form, 'website'); if (go.disabled) return;
+    if (d.message.length < 3) { say('Tap a ready-made message first, or write your own.', true); return e.message.focus(); }
+    if (!mail.test(d.email)) { say('Add your email so I can reply to you.', true); return e.email.focus(); }
+    try { localStorage.setItem('jf-me', JSON.stringify({ email: d.email, name: d.name })); } catch {}
+    go.disabled = true; go.textContent = 'Sending'; say('Sending your message.'); mood('think');
+    try { const r = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d), signal: AbortSignal.timeout(25000) }); if (!r.ok) throw r.status; $('[data-to]', form).textContent = d.email; form.classList.add('sent'); done.hidden = false; done.focus({ preventScroll: true }); say('You get an email right away to say it arrived. Then I reply myself.'); mood('happy'); robot?.wave(); }
+    catch (err) { say(err === 429 ? 'That\'s a few messages in a row. Give it ten minutes, or send it on Messenger or WhatsApp now.' : 'This didn\'t go through. Your message is safe above: send it on Messenger, WhatsApp or email instead.', true); $('.direct', form).classList.add('nudge'); mood('idle'); }
+    go.disabled = false; go.textContent = 'Send to Jowie';
+  });
+});
+const openMsg = (text, topic) => { const f = $('form', msgd); f.classList.remove('sent'); $('.done', f).hidden = true; if (text) fill(f, text, topic); dlg.close(); if (!msgd.open) msgd.showModal(); lenis?.stop(); if (matchMedia('(hover: hover)').matches) (text && !f.elements.email.value ? f.elements.email : text ? $('.go', f) : $('[data-tpl]', f)).focus(); };
+msgd.addEventListener('close', () => lenis?.start()); msgd.addEventListener('click', (e) => { if (e.target === msgd) msgd.close(); }); $('[data-msg-close]').addEventListener('click', () => msgd.close());
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-msg]'); if (!b) return; const m = messages.find((x) => x.id === b.dataset.msg); openMsg(m?.text, m?.topic); });
+addEventListener('jf-msg', (e) => openMsg(e.detail.text, e.detail.topic));
+$('#dlg-ask').addEventListener('click', () => { const t = $('#dlg-title').textContent; openMsg(`Hi Jowie, I saw ${t} on your site and I'd like something like it for my business. How long would it take and how much would it cost?`, 'something like a project on the site'); });
 
 /* build your own package */
 const list = $('#pack-list');
 if (list) {
   const n = $('#pack-n'), items = $('#pack-items'), bar = $('#pack-bar'), picked = () => $$('input:checked', list).map((i) => i.value);
   list.addEventListener('change', () => { const p = picked(); n.textContent = p.length ? `${p.length} ${p.length === 1 ? 'skill' : 'skills'}, one person` : 'Nothing picked yet'; items.textContent = p.length ? p.join(', ') : 'Tap a tile to start.'; bar.classList.toggle('on', !!p.length); });
-  $('#ship').addEventListener('click', () => { const p = picked(); if (p.length) brief.elements.need.value = p.join(', '); goTo(brief); setTimeout(() => brief.elements[p.length ? 'name' : 'need'].focus({ preventScroll: true }), 900); });
+  $('#ship').addEventListener('click', () => { const p = picked(); openMsg(p.length ? `Hi Jowie, I'd like these for my business: ${p.join(', ')}. Can you give me one plan and one quote?` : '', 'your package'); });
 }
 
 /* work filters */
@@ -185,15 +206,39 @@ async function send1(q) {
 const first = () => { add('ai', data.greeting); const d = Object.assign(document.createElement('div'), { className: 'acts first' }); data.suggestions.forEach((q) => { const b = Object.assign(document.createElement('button'), { type: 'button', textContent: q }); b.addEventListener('click', () => send1(q)); d.append(b); }); log.append(d); };
 const openChat = (q) => {
   if (chat.hidden) { chat.hidden = false; hi.hidden = true; bot.classList.add('open'); kbtn.setAttribute('aria-expanded', 'true'); if (!log.children.length) { if (saved.length) saved.forEach((x) => (x.me ? add('me', x.me) : show(x.p))); else if (!q) first(); } down(); robot?.wave(); if (matchMedia('(max-width: 760px)').matches) lenis?.stop(); }
-  if (q) send1(q); else if (matchMedia('(hover: hover)').matches) input.focus();
+  warm(); if (q) send1(q); else if (matchMedia('(hover: hover)').matches) input.focus();
 };
 const closeChat = () => { chat.hidden = true; bot.classList.remove('open'); kbtn.setAttribute('aria-expanded', 'false'); lenis?.start(); kbtn.focus({ preventScroll: true }); };
 document.addEventListener('click', (e) => { const a = e.target.closest('[data-ask]'); if (a) return openChat(a.dataset.ask); if (!e.target.closest('[data-chat-open]')) return; if (chat.hidden) openChat(); else closeChat(); });
 $('[data-chat-close]').addEventListener('click', closeChat);
+$('#chat-human').addEventListener('click', () => { const q = saved.filter((x) => x.me).slice(-3).map((x) => x.me); closeChat(); openMsg(q.length ? `Hi Jowie, I was asking your AI: "${q.join('" and "')}". Can you help me with this?` : '', 'your question'); });
 addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!chat.hidden) closeChat(); if (head.classList.contains('open')) setMenu(false); });
 form.addEventListener('submit', (e) => { e.preventDefault(); if (busy) return; const q = input.value; input.value = ''; send1(q); });
-$('#ask')?.addEventListener('submit', (e) => { e.preventDefault(); const i = $('#ask-in'), q = i.value.trim(); i.value = ''; openChat(q || undefined); });
-const wake = async () => { try { const { mountRobot } = await import('./robot.js'); robot = mountRobot($('#robot')); if (!robot) return; await robot.ready; bot.classList.add('live'); await wait(700); robot.wave(); let told = false; try { told = !!sessionStorage.getItem('jf-hi'); sessionStorage.setItem('jf-hi', '1'); } catch {} if (!told) { await wait(2600); const past = () => !hero || scrollY > hero.offsetHeight - innerHeight * .4; while (!past()) await wait(600); if (chat.hidden) { hi.hidden = false; robot.wave(); setTimeout(() => { hi.hidden = true; }, 7000); } } } catch {} };
-const soon = () => ('requestIdleCallback' in window ? requestIdleCallback(wake, { timeout: 1500 }) : wake()); const later = () => setTimeout(soon, 2200); if (document.readyState === 'complete') later(); else addEventListener('load', later);
+
+/* hero bar: ask the AI, or see a sketch of your own business behind the glass */
+const askf = $('#ask');
+let invite = () => {};
+if (askf) {
+  const inp = $('#ask-in'), go = $('#ask-go'), cA = $('#chips-ask'), cM = $('#chips-mine'), sayM = $('#mine-say'), wrapM = $('#hero-ask'); let mode = 'ask', shown = '', kind = '', pv = null;
+  const load = () => (pv ??= import('./preview.js'));
+  const setMode = (m, focus) => { mode = m; $$('[data-mode]', askf).forEach((b) => b.setAttribute('aria-pressed', b.dataset.mode === m)); const mine = m === 'mine'; inp.value = mine ? shown : ''; inp.placeholder = mine ? 'Type your business name' : 'Ask about services, process or price'; inp.maxLength = mine ? 40 : 600; go.textContent = mine ? 'Show me' : 'Ask'; $('#ask-label').textContent = mine ? 'Your business name' : 'Ask Jowie\'s AI'; cA.hidden = mine; cM.hidden = !(mine && shown); if (mine) load(); else if (shown) { shown = ''; wrapM.classList.remove('shown'); heroWall?.swap(null); } if (focus) inp.focus({ preventScroll: true }); };
+  const show = async (name, k) => { name = name.trim().replace(/\s+/g, ' ').slice(0, 40); if (!name) return inp.focus(); const { draw, guess, TYPES } = await load(); if (!heroWall) return openMsg(`Hi Jowie, my business is ${name}. What would you build for us?`, 'your business'); await document.fonts.ready; shown = name; kind = k || guess(name); heroWall.swap(draw(name, kind, heroWall.aspect())); mood('happy'); wrapM.classList.add('shown'); cM.hidden = false; $$('[data-kind]', cM).forEach((b) => b.setAttribute('aria-pressed', b.dataset.kind === kind)); sayM.textContent = `Showing a sketch of a website, AI chat, reel and booking board for ${name}, as: ${TYPES[kind].label}.`; if (scrollY > 40) (lenis ? lenis.scrollTo(0) : scrollTo(0, 0)); };
+  askf.addEventListener('click', (e) => { const b = e.target.closest('[data-mode]'); if (b) setMode(b.dataset.mode, true); });
+  askf.addEventListener('submit', (e) => { e.preventDefault(); const q = inp.value.trim(); if (mode === 'mine') { inp.blur(); return show(q); } inp.value = ''; openChat(q || undefined); });
+  cM.addEventListener('click', (e) => { const b = e.target.closest('[data-kind]'); if (b) show(shown, b.dataset.kind); });
+  $('#mine-send').addEventListener('click', async () => { const { TYPES } = await load(); openMsg(`Hi Jowie, I run ${shown} (${TYPES[kind].label.toLowerCase()}). I tried the sketch on your site and I want something like it for real: a website, an AI chat that answers customers, short videos and a booking board. How would we start, and how much would it cost?`, 'the sketch for your business'); });
+  inp.addEventListener('focus', () => { if (mode === 'ask') warm(); }, { once: true });
+  invite = () => { if (shown || mode === 'mine') return false; hi.textContent = 'What\'s your business called? I\'ll sketch it for you.'; hi.dataset.mine = ''; return true; };
+  hi.addEventListener('click', (e) => { if (!('mine' in hi.dataset)) return; e.stopPropagation(); hi.hidden = true; setMode('mine', true); });
+  // a personal link: jowieflores.tech/?for=Business+Name opens with that business already on the wall
+  const forMe = new URLSearchParams(location.search).get('for'); if (forMe) (async () => { setMode('mine'); inp.value = forMe.slice(0, 40); for (let i = 0; i < 40 && !heroWall; i++) await wait(150); await wait(1500); show(forMe); })();
+}
+const bubble = async (ms) => { hi.hidden = false; robot?.wave(); await wait(ms); hi.hidden = true; };
+const wake = async () => { try { const { mountRobot } = await import('./robot.js'); robot = mountRobot($('#robot')); if (!robot) return; await robot.ready; bot.classList.add('live'); await wait(500); robot.wave(); } catch {} };
+// the 3D robot starts once the page is settled: soon on computers, at the first touch or after a pause on phones
+let woke = false; const rise1 = () => { if (woke) return; woke = true; if ('requestIdleCallback' in window) requestIdleCallback(wake, { timeout: 1500 }); else wake(); };
+const settle = () => { const small = matchMedia('(max-width: 760px)').matches; setTimeout(rise1, small ? 6000 : 2200); if (small) ['pointerdown', 'scroll'].forEach((n) => addEventListener(n, () => setTimeout(rise1, 900), { once: true, passive: true })); };
+if (document.readyState === 'complete') settle(); else addEventListener('load', settle);
+(async () => { let told = false; try { told = !!sessionStorage.getItem('jf-hi'); sessionStorage.setItem('jf-hi', '1'); } catch {} if (told) return; await wait(hero ? 5200 : 6000); if (!chat.hidden || msgd.open) return; if (hero && scrollY < innerHeight * .5) { if (invite()) await bubble(11000); } else await bubble(7000); })();
 
 requestAnimationFrame(frame);

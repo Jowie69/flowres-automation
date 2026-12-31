@@ -48,6 +48,6 @@ function loop(now) {
 const aim = (e) => { if (on) box.tx = e.clientX - cv.getBoundingClientRect().left; };
 cv.addEventListener('pointermove', aim); cv.addEventListener('pointerdown', aim);
 cv.addEventListener('keydown', (e) => { if (e.key.startsWith('Arrow') && on) e.preventDefault(); keys[e.key] = true; }); addEventListener('keyup', (e) => { keys[e.key] = false; });
-goB.addEventListener('click', start); cta.addEventListener('click', () => { const n = document.querySelector('#brief [name=need]'); if (n) n.value = 'A game'; });
+goB.addEventListener('click', start); cta.addEventListener('click', () => dispatchEvent(new CustomEvent('jf-msg', { detail: { topic: 'a game', text: "Hi Jowie, I just played Night Shift on your site and I'd like a game for my brand. What would it take, and how much would it cost?" } })));
 new IntersectionObserver(([e]) => { if (!e.isIntersecting && on) end(); }).observe(cv);
 addEventListener('resize', size); size(); document.fonts.ready.then(size);
