@@ -1,4 +1,4 @@
-// Built-in answers. Kahon uses these when the AI model cannot be reached, so visitors always get a useful reply.
+// Built-in answers. The chat uses these when the Botpress bot cannot be reached, so visitors always get a useful reply.
 // It works out which services and which practical questions a message is about, and answers those together.
 import faq from '../data/faq.json';
 import services from '../data/services.json';
@@ -22,7 +22,7 @@ const practical = [
   ['work', /portfolio|sample|example|past work|previous|experience|clients?\b|show me|proof/i, () => "Recent work includes a WordPress site for Epiere Aesthetics Academy in the UK, AI reels for Epiere Skin, the Thirdy's Hospitality Group website, a public market management system and an HR and payroll system.", ['work', 'book']],
   ['where', /where|location|country|time ?zone|based|remote|philippines/i, () => `Jowie is based in ${profile.location} and works with clients in the United States, United Kingdom, Australia, Canada and Southeast Asia.`, ['book']],
   ['tools', /\btools?\b|tech stack|technolog|software do/i, () => `${faq[6][1]} For web work he uses WordPress, Next.js, Astro, Supabase and PostgreSQL.`, ['work']],
-  ['ai', /are you (an? )?(ai|bot|human|real|jowie)|who are you/i, () => "I'm Kahon, an AI assistant for this site, not Jowie himself. He reads and answers every brief personally.", ['whatsapp', 'book']],
+  ['ai', /are you (an? )?(ai|bot|human|real|jowie)|who are you/i, () => "I'm the AI assistant on this site, not Jowie himself. He reads and answers every brief personally.", ['whatsapp', 'book']],
 ];
 export const localAnswer = (q) => {
   const t = topics.filter(([, r]) => r.test(q)).slice(0, 2), p = practical.filter(([, r]) => r.test(q)).slice(0, 2);
