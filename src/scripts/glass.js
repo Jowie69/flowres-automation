@@ -66,7 +66,7 @@ export const mount = (cv, { onReady } = {}) => {
   const draw = (now) => {
     const dt = Math.min(60, now - (S.last || now));
     if (S.ready) S.born = still ? 1 : Math.min(1, S.born + dt / 1500); S.last = now; S.over += (S.overTo - S.over) * .08; S.m[0] += (S.mt[0] - S.m[0]) * .13; S.m[1] += (S.mt[1] - S.m[1]) * .13;
-    gl.uniform1f(U.uT, still ? 4 : (now - S.t0) / 1000); if (S.next) { S.fold = still ? 1 : Math.min(1, S.fold + dt / 420); if (S.fold === 1) { paint(S.next); S.next = null; S.q = still ? S.qTo : 0; } } else S.fold = Math.max(0, S.fold - dt / 700); if (!S.next && S.fold < .35) S.q += (S.qTo - S.q) * (still ? 1 : .055);
+    gl.uniform1f(U.uT, still ? 4 : (now - S.t0) / 1000); if (S.next) { S.fold = still ? 1 : Math.min(1, S.fold + dt / 420); if (S.fold === 1) { paint(S.next); S.next = null; S.q = still ? S.qTo : 0; } } else S.fold = Math.max(0, S.fold - dt / 700); if (!S.next && S.fold < .6) S.q += (S.qTo - S.q) * (still ? 1 : .095);
     const e = S.fold * S.fold * (3 - 2 * S.fold); gl.uniform1f(U.uP, Math.max(S.p, S.q)); gl.uniform1f(U.uIn, S.born * (1 - e)); gl.uniform1f(U.uOver, S.over); gl.uniform2f(U.uMouse, S.m[0] * dpr, H - S.m[1] * dpr);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); if (S.ready) gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
