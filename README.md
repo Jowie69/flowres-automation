@@ -15,6 +15,7 @@ Open the file, press the pencil, change it, press **Commit changes**.
 | Questions and answers | `src/data/faq.json` |
 | Contact links, bio, tools | `src/data/profile.json` |
 | Skills in "Build your own package" | `src/data/skills.json` |
+| Ready-made messages for clients | `src/data/messages.json` |
 | Chat greeting, suggested questions, Botpress bot | `src/data/chat.json` |
 
 The search data, the sitemap and `llms.txt` all read the same files, so one edit updates everything.
@@ -43,6 +44,16 @@ The section stays hidden until the file has at least one entry. Use real quotes,
 ## The AI assistant
 
 The hero search bar, the suggested questions and the robot all open the same chat. `src/scripts/botpress.js` sends each question to the Botpress bot named in `src/data/chat.json` and shows the reply. Edit what the bot knows in Botpress Studio and press **Publish** there; this site needs no change. If Botpress cannot be reached, built-in answers in `src/scripts/answers.js` take over.
+
+## Messages and the instant auto-reply
+
+Every "Message me" button opens the same window (`src/components/Compose.astro`). A sent message goes to `api/lead.js`, then to the script **Website leads auto-reply** in the jowieflores.freelancer@gmail.com Google account. That script adds a row to the Google Sheet **Website leads**, emails Jowie, and emails the client straight away. A copy of the script is in `google-apps-script/Code.gs`.
+
+To change the auto-reply wording: open the Website leads sheet, Extensions > Apps Script, edit `reply_`, then Deploy > Manage deployments > pencil > New version > Deploy. Keep the same deployment, so its address in `api/lead.js` stays valid. It sends at most 60 auto-replies a day, and one per person every 6 hours.
+
+## Preview my business, and personal links
+
+`src/scripts/preview.js` draws a sketch for any business name. To send a prospect a page that opens with their business already on it, add their name to the address: `https://www.jowieflores.tech/?for=Luna+Dental+Studio`.
 
 ## Design files
 
