@@ -1,0 +1,15 @@
+---
+import p from '../data/profile.json';
+import messages from '../data/messages.json';
+const { id } = Astro.props;
+---
+<form class="compose" data-compose id={id} novalidate>
+  <div class="tpl" role="group" aria-label="Ready-made messages">{messages.map((m) => <button type="button" data-tpl={m.id} aria-pressed="false">{m.label}</button>)}</div>
+  <label>Your message<textarea name="message" rows="3" required placeholder="Tap a ready-made message above, or write your own"></textarea></label>
+  <div class="two"><label>Your email<input name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@business.com" /></label><label>Name, if you like<input name="name" autocomplete="name" maxlength="60" /></label></div>
+  <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+  <button class="btn go">Send to Jowie</button>
+  <p class="note" role="status">You get an email right away to say it arrived. Then I reply myself.</p>
+  <div class="direct"><span>Or send the same message on</span><button type="button" data-via="messenger">Messenger</button><button type="button" data-via="whatsapp">WhatsApp</button><button type="button" data-via="email">Email</button></div>
+  <div class="done" hidden tabindex="-1"><h3>Got it. Check your inbox.</h3><p>Your message is with me, and a confirmation is on its way to <b data-to></b>. If you don't see it, look in spam.</p><p>Can't wait? I'm fast here too.</p><div class="btns"><a class="btn" href={p.whatsapp} target="_blank" rel="noopener">WhatsApp</a><a class="btn line" href={p.messenger} target="_blank" rel="noopener">Messenger</a><button class="btn line" type="button" data-again>Send another</button></div></div>
+</form>

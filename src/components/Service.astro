@@ -8,13 +8,14 @@ import services from '../data/services.json';
 const { slug, faq, schema = [], h1 } = Astro.props;
 const s = services.find((x) => x.slug === slug);
 const others = services.filter((x) => x.slug !== slug);
+const tpl = { 'ai-automation': 'automation', 'ai-ugc': 'video', 'web-systems-games': 'website' };
 const asks = { 'ai-automation': 'What can AI automation do for my business?', 'ai-ugc': 'Can Jowie make AI UGC videos for my brand?', 'web-systems-games': 'Can Jowie build a website or a system for me?' };
 const site = 'https://www.jowieflores.tech';
 ---
 <Base path={`/${slug}`} title={s.seoTitle} description={s.seoDescription} image={`/og/${slug}.jpg`} faq={faq} crumbs={[[s.title, `/${slug}`]]}
   schema={[{ '@type': 'Service', '@id': `${site}/${slug}#service`, name: s.title, serviceType: s.title, description: s.answer, url: `${site}/${slug}`, provider: { '@id': `${site}/#person` }, areaServed: p.serves.map((name) => ({ '@type': 'Place', name })), hasOfferCatalog: { '@type': 'OfferCatalog', name: s.title, itemListElement: s.includes.map(([name, description]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, description } })) } }, ...schema]}>
   <section class="top">
-    <div class="top-t"><h1 data-rise>{h1 ?? s.title}</h1><div><p class="lead">{s.answer}</p><div class="btns"><a class="btn" href={p.calendly} data-calendly>Book a free call</a><button class="btn line" type="button" data-ask={asks[slug]}>Ask my AI about this</button></div></div></div>
+    <div class="top-t"><h1 data-rise>{h1 ?? s.title}</h1><div><p class="lead">{s.answer}</p><div class="btns"><button class="btn" type="button" data-msg={tpl[slug]}>Message me</button><button class="btn line" type="button" data-ask={asks[slug]}>Ask my AI about this</button></div></div></div>
     <div class="frame"><Wall src={`/wall/${slug}.webp`} /><i></i><i></i><i></i><i></i></div>
   </section>
   <slot />
