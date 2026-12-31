@@ -3,7 +3,6 @@ import Base from '../components/Base.astro';
 import Card from '../components/Card.astro';
 import Contact from '../components/Contact.astro';
 import Faq from '../components/Faq.astro';
-import Mark from '../components/Mark.astro';
 import Wall from '../components/Wall.astro';
 import p from '../data/profile.json';
 import chat from '../data/chat.json';
@@ -14,6 +13,7 @@ import faq from '../data/faq.json';
 import quotes from '../data/testimonials.json';
 const [auto, ugc, web] = services;
 const pick = (...s) => s.map((x) => projects.find((y) => y.slug === x));
+const kinds = [['clinic', 'Clinic'], ['hotel', 'Hotel'], ['food', 'Restaurant'], ['shop', 'Shop'], ['service', 'Local service'], ['estate', 'Real estate'], ['other', 'Other']];
 const groups = [
   ['Websites', 'WordPress and custom code', pick('epiere-academy', 'thirdys')],
   ['Systems', 'Software a team runs on', pick('bauan-msmcs', 'tris-hris')],
@@ -22,7 +22,7 @@ const groups = [
 const words = ['automations', 'AI videos', 'websites', 'systems', 'games', 'business'];
 const pains = ['Who has the latest file?', 'Waiting on the designer', 'That\'s not my part', 'Can you resend the brief?', 'The form never reached the CRM', 'Four invoices, one project', 'Who has the login?', 'The video doesn\'t match the site', 'Let me check with the developer', 'Can we all hop on a call?'];
 const steps = [
-  ['We talk', 'A free call. You explain the problem in plain words and I ask the questions that matter.'],
+  ['You message me', 'By chat, email or a free call, whichever you like. Plain words are fine. I ask the questions that matter.'],
   ['You get a fixed quote', 'What you\'ll receive, when, and for how much, in writing, before any work starts.'],
   ['I build and show you', 'You see progress as it happens and can change direction early, while it\'s easy.'],
   ['It goes live', 'Delivered, documented and explained in a walkthrough. I stay reachable for support.'],
@@ -32,8 +32,6 @@ const icons = ['M4 4h40v40H4Z', 'M24 3a21 21 0 1 0 0 42a21 21 0 1 0 0-42Z', 'M4 
 <Base home path="/" faq={faq}
   title="Jowie Flores | AI Automation, AI UGC and Web Development Freelancer"
   description="One freelancer for AI automation, AI UGC videos, WordPress and custom websites, business systems and games. Based in the Philippines, working worldwide.">
-  <div class="load" id="load" aria-hidden="true"><i class="v a"></i><i class="v b"></i><i class="h a"></i><i class="h b"></i><div><Mark /></div><span id="load-n">000</span></div>
-
   <section class="hero" id="hero">
     <div class="stage">
       <div class="hero-t" id="hero-t">
@@ -43,8 +41,13 @@ const icons = ['M4 4h40v40H4Z', 'M24 3a21 21 0 1 0 0 42a21 21 0 1 0 0-42Z', 'M4 
       <div class="frame" id="hero-f"><Wall src="/wall/home.webp" /><i></i><i></i><i></i><i></i></div>
       <p class="hero-say" id="hero-say">Many pieces. One person who makes them fit.</p>
       <div class="hero-ask" id="hero-ask">
-        <form class="askbar glass" id="ask"><label class="sr" for="ask-in">Ask Jowie's AI</label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4Z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" /></svg><input id="ask-in" autocomplete="off" maxlength="600" placeholder="Ask about my services, process or price" /><button>Ask my AI</button></form>
-        <div class="chips">{chat.suggestions.map((q) => <button type="button" class="glass" data-ask={q}>{q}</button>)}</div>
+        <form class="askbar glass" id="ask">
+          <div class="modes" role="group" aria-label="What would you like to do?"><button type="button" data-mode="ask" aria-pressed="true">Ask my AI</button><button type="button" data-mode="mine" aria-pressed="false">Preview my business</button></div>
+          <label class="sr" for="ask-in" id="ask-label">Ask Jowie's AI</label><input id="ask-in" autocomplete="off" maxlength="600" placeholder="Ask about services, process or price" /><button class="send" id="ask-go">Ask</button>
+        </form>
+        <div class="chips" id="chips-ask">{chat.suggestions.map((q) => <button type="button" class="glass" data-ask={q}>{q}</button>)}</div>
+        <div class="chips" id="chips-mine" hidden><button class="btn small" type="button" id="mine-send">Get this for real</button>{kinds.map(([k, l]) => <button type="button" class="glass" data-kind={k} aria-pressed="false">{l}</button>)}</div>
+        <p class="sr" role="status" id="mine-say"></p>
       </div>
     </div>
   </section>
