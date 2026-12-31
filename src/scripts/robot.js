@@ -65,10 +65,11 @@ export const mountRobot = (cv) => {
   };
   let odd = false, moved = 0; // half the frame rate while nothing is happening, to save battery
   const loop = (n) => { if (!on) return; odd = !odd; if (odd || mood !== 'idle' || wave > 0 || n - moved < 900) frame(n); if (!still) raf = requestAnimationFrame(loop); };
-  size(); new ResizeObserver(() => { size(); if (still) frame(performance.now()); }).observe(cv);
-  document.addEventListener('visibilitychange', () => { on = !document.hidden; if (on) { cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); } });
+  size(); new ResizeObserver(() => { size(); if (still && last) frame(performance.now()); }).observe(cv);
+  document.addEventListener('visibilitychange', () => { on = !document.hidden; if (on) ready.then(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); }); });
   addEventListener('pointermove', (e) => { moved = performance.now(); const b = cv.getBoundingClientRect(); mx = Math.max(-1, Math.min(1, (e.clientX - b.left - b.width / 2) / (innerWidth * .5))); my = Math.max(-1, Math.min(1, (e.clientY - b.top - b.height * .35) / (innerHeight * .6))); }, { passive: true });
-  frame(0); raf = requestAnimationFrame(loop);
+  // shaders compile in the background; the still picture stays up until the robot is ready
+  const ready = r.compileAsync(sc, cam).then(() => { frame(performance.now()); raf = requestAnimationFrame(loop); });
   const set = (m) => { mood = m; since = 0; if (still) frame(performance.now()); };
-  return { mood: set, wave: () => { wave = 2.6; } };
+  return { ready, mood: set, wave: () => { wave = 2.6; } };
 };

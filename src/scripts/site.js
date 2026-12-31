@@ -98,7 +98,7 @@ const big = $('#bigname');
 if (big && !still) { const ls = [...big.children]; big.parentElement.addEventListener('pointermove', (e) => ls.forEach((l) => { const r = l.getBoundingClientRect(); l.style.setProperty('--lw', 75 + 45 * clamp(1 - Math.abs(e.clientX - r.left - r.width / 2) / 260)); })); big.parentElement.addEventListener('pointerleave', () => ls.forEach((l) => l.style.removeProperty('--lw'))); }
 
 /* videos load and play only while visible */
-const vio = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting: on }) => { if (on && !still) v.play().catch(() => {}); else v.pause(); }), { rootMargin: '80px' });
+const vio = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting: on }) => { if (on && !still) v.play().catch(() => {}); else v.pause(); }), { threshold: .45 });
 $$('video[data-lazy]').forEach((v) => vio.observe(v));
 
 /* the clock: Philippine time, and how far the visitor is from it */
@@ -193,7 +193,7 @@ $('[data-chat-close]').addEventListener('click', closeChat);
 addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!chat.hidden) closeChat(); if (head.classList.contains('open')) setMenu(false); });
 form.addEventListener('submit', (e) => { e.preventDefault(); if (busy) return; const q = input.value; input.value = ''; send1(q); });
 $('#ask')?.addEventListener('submit', (e) => { e.preventDefault(); const i = $('#ask-in'), q = i.value.trim(); i.value = ''; openChat(q || undefined); });
-const wake = async () => { try { const { mountRobot } = await import('./robot.js'); robot = mountRobot($('#robot')); if (!robot) return; bot.classList.add('live'); await wait(700); robot.wave(); let told = false; try { told = !!sessionStorage.getItem('jf-hi'); sessionStorage.setItem('jf-hi', '1'); } catch {} if (!told) { await wait(2600); const past = () => !hero || scrollY > hero.offsetHeight - innerHeight * .4; while (!past()) await wait(600); if (chat.hidden) { hi.hidden = false; robot.wave(); setTimeout(() => { hi.hidden = true; }, 7000); } } } catch {} };
+const wake = async () => { try { const { mountRobot } = await import('./robot.js'); robot = mountRobot($('#robot')); if (!robot) return; await robot.ready; bot.classList.add('live'); await wait(700); robot.wave(); let told = false; try { told = !!sessionStorage.getItem('jf-hi'); sessionStorage.setItem('jf-hi', '1'); } catch {} if (!told) { await wait(2600); const past = () => !hero || scrollY > hero.offsetHeight - innerHeight * .4; while (!past()) await wait(600); if (chat.hidden) { hi.hidden = false; robot.wave(); setTimeout(() => { hi.hidden = true; }, 7000); } } } catch {} };
 const soon = () => ('requestIdleCallback' in window ? requestIdleCallback(wake, { timeout: 1500 }) : wake()); const later = () => setTimeout(soon, 2200); if (document.readyState === 'complete') later(); else addEventListener('load', later);
 
 requestAnimationFrame(frame);
