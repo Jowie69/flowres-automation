@@ -1,0 +1,14 @@
+const ring = document.getElementById('ring'), spin = ring.querySelector('.spin'), cards = [...spin.children], n = cards.length;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let a = 18, v = still ? 0 : -.1, drag = null, moved = 0, on = false, R = 600;
+const size = () => { R = cards[0].offsetWidth / 2 / Math.tan(Math.PI / n) * 1.05; cards.forEach((c, i) => { c.style.transform = `rotateY(${(i * 360) / n}deg) translateZ(${R}px)`; }); };
+size(); addEventListener('resize', size);
+const draw = () => { spin.style.transform = `translateZ(${-R}px) rotateX(-4deg) rotateY(${a}deg)`; cards.forEach((c, i) => { const f = Math.cos(((a + (i * 360) / n) * Math.PI) / 180), vid = c.firstElementChild; c.style.filter = `brightness(${(.45 + .55 * Math.max(0, f)).toFixed(2)})`; if (on && f > .35 && !still) { if (vid.paused) vid.play().catch(() => {}); } else if (!vid.paused) vid.pause(); }); };
+const tick = () => { if (!on) return; if (drag === null) { a += v; if (!still) v += ((v < 0 ? -.1 : .1) - v) * .03; else v *= .95; } draw(); requestAnimationFrame(tick); };
+new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) tick(); if (!on) draw(); }).observe(ring);
+ring.addEventListener('pointerdown', (e) => { drag = e.clientX; moved = 0; });
+addEventListener('pointermove', (e) => { if (drag === null) return; const d = e.clientX - drag; drag = e.clientX; moved += Math.abs(d); v = d * .16; a += v; });
+addEventListener('pointerup', () => { drag = null; }); addEventListener('pointercancel', () => { drag = null; });
+ring.addEventListener('click', (e) => { if (moved > 8) { e.stopPropagation(); e.preventDefault(); } }, true);
+ring.addEventListener('focusin', (e) => { const i = cards.indexOf(e.target); if (i >= 0 && e.target.matches(':focus-visible')) { a = -(i * 360) / n; v = 0; draw(); } });
+draw();
