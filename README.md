@@ -14,9 +14,10 @@ Open the file, press the pencil, change it, press **Commit changes**.
 | Services and timing | `src/data/services.json` |
 | Questions and answers | `src/data/faq.json` |
 | Contact links, bio, tools | `src/data/profile.json` |
-| Skills in "Pack your own box" | `src/data/skills.json` |
+| Skills in "Build your own package" | `src/data/skills.json` |
+| Chat greeting, suggested questions, Botpress bot | `src/data/chat.json` |
 
-Kahon, the AI assistant, the search data, the sitemap and `llms.txt` all read the same files, so one edit updates everything.
+The search data, the sitemap and `llms.txt` all read the same files, so one edit updates everything.
 
 ### Add a testimonial
 
@@ -31,7 +32,7 @@ The section stays hidden until the file has at least one entry. Use real quotes,
 ### Add a project
 
 1. Upload a screenshot to `public/shots` (WebP or JPG, about 1280 pixels wide).
-2. Copy a block in `src/data/projects.json` and change it. `field` must be `ai-automation`, `ai-ugc` or `web-systems-games`. Leave `url` empty if there is no live site. Add `"featured": true` and a `"color"` to show it on the homepage.
+2. Copy a block in `src/data/projects.json` and change it. `field` must be `ai-automation`, `ai-ugc` or `web-systems-games`. Leave `url` empty if there is no live site. To show it on the homepage, add its `slug` to the `groups` list near the top of `src/pages/index.astro`.
 
 ### Add a reel
 
@@ -39,9 +40,15 @@ The section stays hidden until the file has at least one entry. Use real quotes,
 2. Share the full video on Google Drive as "Anyone with the link", and copy the ID from its link.
 3. Copy a block in `src/data/reels.json` and change it.
 
-## Kahon, the AI assistant
+## The AI assistant
 
-`api/chat.js` uses Vercel AI Gateway with the project's own identity, so there is no key to store. If the model cannot be reached, built-in answers in `src/scripts/answers.js` take over. To change the model, set `CHAT_MODELS` in Vercel's environment variables.
+The hero search bar, the suggested questions and the robot all open the same chat. `src/scripts/botpress.js` sends each question to the Botpress bot named in `src/data/chat.json` and shows the reply. Edit what the bot knows in Botpress Studio and press **Publish** there; this site needs no change. If Botpress cannot be reached, built-in answers in `src/scripts/answers.js` take over.
+
+## Design files
+
+- `src/scripts/glass.js`: the wall of glass tiles. The pictures behind it are in `public/wall` (a wide one and an `-m` one for phones).
+- `src/scripts/robot.js`: the 3D robot. `public/robot.webp` is shown until it loads.
+- `src/styles/global.css`: colours and type are the variables at the top.
 
 ## Run it on a computer
 
