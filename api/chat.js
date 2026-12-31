@@ -39,7 +39,7 @@ Rules
 
 Facts
 About: ${profile.bio.join(' ')} Full name ${profile.fullName}. Based in ${profile.location}. Works with clients in ${profile.serves.join(', ')}. ${profile.award}.
-Contact: WhatsApp and phone ${profile.phoneDisplay}, email ${profile.email}, Messenger, or a free 30-minute call on Calendly.
+Contact: WhatsApp and phone ${profile.phoneDisplay}, email ${profile.email}, Messenger, or a free call on Calendly.
 Skills: ${skills.map(([n, , t]) => `${n} (${t})`).join('; ')}.
 Tools: ${profile.tools.join(', ')}.
 Services:
